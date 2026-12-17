@@ -1,0 +1,290 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { Bus, CalendarClock, MapPin, Plane, Sparkles, TrainFront } from "lucide-react";
+import type { TransportMode } from "@/types/setu";
+import { TRANSLATIONS, useLanguage } from "./i18n";
+import { createDemoJourney, type JourneyWithShare } from "./types";
+
+interface JourneyFormProps {
+  onJourneyCreated: (journey: JourneyWithShare, usedFallback: boolean) => void;
+  activeJourney?: JourneyWithShare | null;
+}
+
+function getDefaultDepartLocal(): string {
+  const d = new Date();
+  d.setHours(21, 0, 0, 0);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(
+    d.getMinutes()
+  )}`;
+}
+
+export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
+  const [lang] = useLanguage();
+  const t = TRANSLATIONS[lang].form;
+
+  const [mode, setMode] = useState<TransportMode>("train");
+  const [number, setNumber] = useState("12302");
+  const [from, setFrom] = useState("NDLS");
+  const [to, setTo] = useState("PNBE");
+  const [departTime, setDepartTime] = useState<string>(getDefaultDepartLocal);
+
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [fallbackUsed, setFallbackUsed] = useState(false);
+
+  const modes: Array<{ id: TransportMode; label: string; icon: typeof TrainFront }> = [
+    { id: "train", label: t.modes.train, icon: TrainFront },
+    { id: "flight", label: t.modes.flight, icon: Plane },
+    { id: "bus", label: t.modes.bus, icon: Bus },
+  ];
+
+  function handleLoadSample() {
+    setError(null);
+    if (mode === "flight") {
+      setNumber("AI-806");
+      setFrom("DEL");
+      setTo("LKO");
+    } else if (mode === "bus") {
+      setNumber("UPSRTC-104");
+      setFrom("Delhi ISBT");
+      setTo("Agra");
+    } else {
+      setNumber("12302");
+      setFrom("NDLS");
+      setTo("PNBE");
+    }
+    setDepartTime(getDefaultDepartLocal());
+  }
+
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+
+    const trimmedNum = number.trim();
+    const trimmedFrom = from.trim();
+    const trimmedTo = to.trim();
+
+    if (!trimmedNum || !trimmedFrom || !trimmedTo || !departTime) {
+      setError(t.validationRequired);
+      return;
+    }
+
+    const departIso = new Date(departTime).toISOString();
+    setSubmitting(true);
+    setFallbackUsed(false);
+
+    try {
+      const res = await fetch("/api/journeys", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode,
+          number: trimmedNum,
+          from: trimmedFrom,
+          to: trimmedTo,
+          depart_time: departIso,
+        }),
+      });
+
+      if (!res.ok) {
+        if (res.status === 404 || res.status >= 500) {
+          throw new Error(`HTTP_${res.status}`);
+        }
+        const errBody = (await res.json().catch(() => ({}))) as { error?: string };
+        setError(errBody.error || `Request failed (${res.status})`);
+        setSubmitting(false);
+        return;
+      }
+
+      const data = (await res.json()) as JourneyWithShare;
+      const normalized: JourneyWithShare = {
+        ...data,
+        mode: data.mode || mode,
+        number: data.number || trimmedNum,
+        from: data.from || trimmedFrom,
+        to: data.to || trimmedTo,
+        depart_time: data.depart_time || departIso,
+        shareToken: data.shareToken || data.share_token || `share-${data.id.slice(0, 8)}`,
+      };
+
+      onJourneyCreated(normalized, false);
+    } catch {
+      const demo = createDemoJourney({
+        id: `demo-${Date.now()}`,
+        shareToken: `demo-${mode}-${trimmedNum.toLowerCase().replace(/[^a-z0-9]/g, "") || "trip"}`,
+        mode,
+        number: trimmedNum,
+        from: trimmedFrom,
+        to: trimmedTo,
+        depart_time: departIso,
+      });
+      setFallbackUsed(true);
+      onJourneyCreated(demo, true);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <section
+      aria-labelledby="journey-form-heading"
+      className="setu-fade-up w-full rounded-3xl border border-sky-100/90 bg-white/90 p-5 shadow-[0_10px_35px_rgb(15,23,42,0.04)] backdrop-blur-sm transition-shadow duration-300 hover:shadow-[0_14px_40px_rgb(14,116,144,0.07)] sm:p-6"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="journey-form-heading" className="text-lg font-bold text-slate-900">
+            {t.title}
+          </h2>
+          <p className="mt-0.5 text-sm leading-relaxed text-slate-600">{t.subtitle}</p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Transport Mode Selector */}
+          <div
+            role="radiogroup"
+            aria-label={t.modeLabel}
+            className="inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-slate-100/80 p-1"
+          >
+            {modes.map((m) => {
+              const Icon = m.icon;
+              const selected = mode === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  onClick={() => setMode(m.id)}
+                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 sm:text-sm ${
+                    selected
+                      ? "bg-white text-sky-800 shadow-sm ring-1 ring-sky-200/80"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{m.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleLoadSample}
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-sky-200/80 bg-sky-50/80 px-3.5 py-1.5 text-xs font-semibold text-sky-800 transition-all duration-200 hover:-translate-y-0.5 hover:bg-sky-100 active:scale-95"
+          >
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            {t.loadSample}
+          </button>
+        </div>
+      </div>
+
+      <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-12">
+          {/* Journey Number */}
+          <div className="lg:col-span-3">
+            <label htmlFor="journey-number" className="block text-xs font-semibold text-slate-700">
+              {t.numberLabel}
+            </label>
+            <input
+              id="journey-number"
+              type="text"
+              value={number}
+              onChange={(e) => setNumber(e.target.value)}
+              placeholder={t.numberPlaceholders[mode]}
+              required
+              className="mt-1.5 w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-sky-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+            />
+          </div>
+
+          {/* Origin */}
+          <div className="lg:col-span-2">
+            <label
+              htmlFor="journey-from"
+              className="flex items-center gap-1 text-xs font-semibold text-slate-700"
+            >
+              <MapPin className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              {t.fromLabel}
+            </label>
+            <input
+              id="journey-from"
+              type="text"
+              value={from}
+              onChange={(e) => setFrom(e.target.value)}
+              placeholder={t.fromPlaceholder}
+              required
+              className="mt-1.5 w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-sky-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+            />
+          </div>
+
+          {/* Destination */}
+          <div className="lg:col-span-2">
+            <label
+              htmlFor="journey-to"
+              className="flex items-center gap-1 text-xs font-semibold text-slate-700"
+            >
+              <MapPin className="h-3.5 w-3.5 text-sky-500" aria-hidden="true" />
+              {t.toLabel}
+            </label>
+            <input
+              id="journey-to"
+              type="text"
+              value={to}
+              onChange={(e) => setTo(e.target.value)}
+              placeholder={t.toPlaceholder}
+              required
+              className="mt-1.5 w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-sky-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+            />
+          </div>
+
+          {/* Departure Time */}
+          <div className="lg:col-span-3">
+            <label
+              htmlFor="journey-depart"
+              className="flex items-center gap-1 text-xs font-semibold text-slate-700"
+            >
+              <CalendarClock className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              {t.departLabel}
+            </label>
+            <input
+              id="journey-depart"
+              type="datetime-local"
+              value={departTime}
+              onChange={(e) => setDepartTime(e.target.value)}
+              required
+              className="mt-1.5 w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-sky-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+            />
+          </div>
+
+          {/* Submit CTA */}
+          <div className="flex items-end sm:col-span-2 lg:col-span-2">
+            <button
+              type="submit"
+              disabled={submitting}
+              className="flex min-h-[44px] w-full items-center justify-center rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-sky-500 hover:to-indigo-500 hover:shadow-md active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {submitting ? t.submitting : t.submit}
+            </button>
+          </div>
+        </div>
+
+        {error && (
+          <div
+            role="alert"
+            className="setu-pop-in rounded-2xl border border-rose-200 bg-rose-50/90 px-4 py-2.5 text-xs font-medium text-rose-800"
+          >
+            {error}
+          </div>
+        )}
+
+        {fallbackUsed && (
+          <div className="setu-pop-in rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-2.5 text-xs text-amber-900">
+            {t.simulatedNotice}
+          </div>
+        )}
+      </form>
+    </section>
+  );
+}
