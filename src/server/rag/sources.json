@@ -1,0 +1,17 @@
+[
+  {
+    "source_name": "Indian Railways Refund & TDR Rules (verify April 2026 cancellation windows)",
+    "url": "https://www.indianrailways.gov.in/",
+    "transport_mode": "train"
+  },
+  {
+    "source_name": "IRCTC Official Portal",
+    "url": "https://www.irctc.co.in/",
+    "transport_mode": "train"
+  },
+  {
+    "source_name": "DGCA Passenger Rights & Refund Rules (verify March 2026 update)",
+    "url": "https://www.dgca.gov.in/",
+    "transport_mode": "flight"
+  }
+]

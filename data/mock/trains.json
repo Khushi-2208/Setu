@@ -1,0 +1,28 @@
+[
+  {
+    "from": "NDLS",
+    "to": "PNBE",
+    "date": "2026-12-20",
+    "class": "3A",
+    "number": "00000",
+    "name": "Demo Express",
+    "dep": "21:00",
+    "arr": "11:30",
+    "status": "WL 12",
+    "fare": 1450,
+    "delay_min": 360
+  },
+  {
+    "from": "NDLS",
+    "to": "PNBE",
+    "date": "2026-12-20",
+    "class": "3A",
+    "number": "12310",
+    "name": "Demo Rajdhani",
+    "dep": "17:10",
+    "arr": "05:00",
+    "status": "Available 14",
+    "fare": 2480,
+    "delay_min": 45
+  }
+]

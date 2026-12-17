@@ -1,0 +1,24 @@
+[
+  {
+    "from": "DEL",
+    "to": "PAT",
+    "date": "2026-12-20",
+    "airline": "Demo Air",
+    "flight_number": "DA-402",
+    "dep": "09:15",
+    "arr": "11:00",
+    "fare_inr": 6850,
+    "note": "Fares on offer (seat count unavailable)"
+  },
+  {
+    "from": "DEL",
+    "to": "PAT",
+    "date": "2026-12-20",
+    "airline": "Demo Jet",
+    "flight_number": "DJ-118",
+    "dep": "15:40",
+    "arr": "17:25",
+    "fare_inr": 5990,
+    "note": "Fares on offer (seat count unavailable)"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setu: Install Dependencies",
+      "type": "shell",
+      "command": "npm install",
+      "problemMatcher": []
+    },
+    {
+      "label": "Setu: Dev Server",
+      "type": "shell",
+      "command": "npm run dev",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Setu: Typecheck & Lint",
+      "type": "shell",
+      "command": "npm run typecheck && npm run lint",
+      "group": "test",
+      "problemMatcher": ["$tsc", "$eslint-stylish"]
+    }
+  ]
+}
