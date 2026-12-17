@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" role="img" aria-labelledby="title">
+  <title id="title">Station amenities</title>
+  <rect width="480" height="300" rx="24" fill="#f0f9ff"/>
+  <rect x="40" y="64" width="400" height="196" rx="18" fill="#fff" stroke="#bae6fd" stroke-width="3"/>
+  <rect x="62" y="86" width="356" height="44" rx="10" fill="#e0f2fe"/>
+  <g fill="#0369a1" font-family="Arial,sans-serif" font-size="18" font-weight="700">
+    <text x="240" y="115" text-anchor="middle">Station Amenities</text>
+  </g>
+  <g fill="#38bdf8">
+    <circle cx="115" cy="176" r="26"/>
+    <circle cx="195" cy="176" r="26"/>
+    <circle cx="285" cy="176" r="26"/>
+    <circle cx="365" cy="176" r="26"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M103 168h24v19h-24zM115 168v-12"/>
+    <path d="M185 186c10 0 17-7 17-16h-24c0 9 7 16 17 16zM178 170v-8h14"/>
+    <path d="M276 166h18v24h-18zM280 162h10v4"/>
+    <path d="M355 185h20M365 185v-24M354 174h22"/>
+  </g>
+  <g fill="#475569" font-family="Arial,sans-serif" font-size="13" font-weight="700">
+    <text x="115" y="226" text-anchor="middle">Washroom</text>
+    <text x="195" y="226" text-anchor="middle">Tea</text>
+    <text x="285" y="226" text-anchor="middle">Pharmacy</text>
+    <text x="365" y="226" text-anchor="middle">Transport</text>
+  </g>
+</svg>

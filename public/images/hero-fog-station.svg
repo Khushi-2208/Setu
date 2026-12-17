@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title description">
+  <title id="title">Winter journey at a colourful railway station</title>
+  <desc id="description">A traveller with a phone and lantern stands beside a friendly travel robot at a foggy railway station.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf7ff"/>
+      <stop offset=".55" stop-color="#cfeaff"/>
+      <stop offset="1" stop-color="#fff0df"/>
+    </linearGradient>
+    <linearGradient id="platform" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef3f6"/>
+      <stop offset="1" stop-color="#cbd7df"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#be9a69"/>
+      <stop offset="1" stop-color="#8d6541"/>
+    </linearGradient>
+    <linearGradient id="train" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2d83c6"/>
+      <stop offset="1" stop-color="#174c78"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#527189" flood-opacity=".22"/>
+    </filter>
+    <style>
+      .float { animation: float 3.2s ease-in-out infinite; transform-origin: center; }
+      .lantern-glow { animation: glow 1.8s ease-in-out infinite; transform-origin: 205px 278px; }
+      .robot-wave { animation: wave 2.4s ease-in-out infinite; transform-origin: 460px 258px; }
+      .steam { animation: steam 4s ease-in-out infinite; }
+      @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+      @keyframes glow { 0%,100% { opacity:.72; transform:scale(.92) } 50% { opacity:1; transform:scale(1.08) } }
+      @keyframes wave { 0%,100% { transform:rotate(0deg) } 50% { transform:rotate(8deg) } }
+      @keyframes steam { 0%,100% { opacity:.18; transform:translateY(4px) } 50% { opacity:.65; transform:translateY(-8px) } }
+    </style>
+  </defs>
+
+  <rect width="640" height="400" rx="24" fill="url(#sky)"/>
+
+  <!-- station roof -->
+  <path d="M0 20L640 0V86L0 124Z" fill="#6f92a8" opacity=".72"/>
+  <path d="M0 94L640 42" stroke="#e9f4fa" stroke-width="10"/>
+  <path d="M70 108L70 310M570 82V302M195 100V310M450 70V305" stroke="#5d7d91" stroke-width="7"/>
+  <g stroke="#9db5c4" stroke-width="2">
+    <path d="M70 108L195 100M195 100L320 92M320 92L450 78M450 78L570 82"/>
+    <path d="M70 128L195 121M195 121L320 112M320 112L450 100M450 100L570 104"/>
+  </g>
+  <g stroke="#d7e8f1" stroke-width="4" opacity=".9">
+    <path d="M82 105L82 296M208 104L208 300M318 94L318 302M438 84L438 300M558 84L558 296"/>
+  </g>
+
+  <!-- fog and distant light -->
+  <ellipse cx="322" cy="170" rx="230" ry="42" fill="#fff" opacity=".42"/>
+  <circle cx="472" cy="78" r="24" fill="#fff" opacity=".82"/>
+  <circle cx="472" cy="78" r="36" fill="#fff" opacity=".16"/>
+
+  <!-- platform -->
+  <path d="M0 286L640 286V400H0Z" fill="url(#platform)"/>
+  <path d="M0 292H640" stroke="#718798" stroke-width="5"/>
+  <path d="M0 327H640" stroke="#d6a76a" stroke-width="8"/>
+  <g fill="#e9f0f3" stroke="#b8c7cf" stroke-width="2">
+    <rect x="62" y="316" width="94" height="12" rx="6"/>
+    <rect x="62" y="340" width="94" height="12" rx="6"/>
+  </g>
+  <path d="M24 400L110 292M520 400L606 292" stroke="#b8c7cf" stroke-width="5"/>
+
+  <!-- train -->
+  <g filter="url(#shadow)">
+    <rect x="430" y="178" width="210" height="112" rx="20" fill="url(#train)"/>
+    <path d="M430 206H640" stroke="#d9ecf7" stroke-width="7"/>
+    <rect x="454" y="194" width="58" height="46" rx="7" fill="#bde1f4" stroke="#eaf7fc" stroke-width="4"/>
+    <rect x="524" y="194" width="58" height="46" rx="7" fill="#bde1f4" stroke="#eaf7fc" stroke-width="4"/>
+    <rect x="594" y="194" width="32" height="46" rx="7" fill="#bde1f4" stroke="#eaf7fc" stroke-width="4"/>
+    <g fill="#ffb95a">
+      <circle cx="458" cy="255" r="6"/>
+      <circle cx="612" cy="255" r="6"/>
+    </g>
+    <rect x="462" y="274" width="156" height="16" rx="8" fill="#f4b34d"/>
+    <circle cx="478" cy="290" r="25" fill="#26384a"/>
+    <circle cx="594" cy="290" r="25" fill="#26384a"/>
+    <circle cx="478" cy="290" r="11" fill="#94a9b7"/>
+    <circle cx="594" cy="290" r="11" fill="#94a9b7"/>
+  </g>
+
+  <!-- benches -->
+  <g fill="#ba7a52" stroke="#80553d" stroke-width="3">
+    <rect x="20" y="300" width="134" height="18" rx="8"/>
+    <rect x="20" y="322" width="134" height="18" rx="8"/>
+  </g>
+  <g stroke="#80553d" stroke-width="7">
+    <path d="M42 340v35M132 340v35"/>
+  </g>
+
+  <!-- traveller -->
+  <g filter="url(#shadow)">
+    <ellipse cx="248" cy="374" rx="78" ry="13" fill="#7a8d99" opacity=".28"/>
+    <!-- backpack -->
+    <path d="M206 220c-30 12-42 48-31 89l48 10 24-91Z" fill="#5b7c91" stroke="#405769" stroke-width="5"/>
+    <path d="M184 242c-13 20-12 48-4 67" fill="none" stroke="#9eb7c5" stroke-width="5"/>
+    <!-- legs -->
+    <path d="M238 330l-8 48h28l10-45Z" fill="#3f5262"/>
+    <path d="M278 330l14 48h28l-15-54Z" fill="#455967"/>
+    <path d="M229 378h30v10h-42Z" fill="#2e3c47"/>
+    <path d="M291 378h31v10h-43Z" fill="#2e3c47"/>
+    <!-- body -->
+    <path d="M208 218c14-16 54-21 78-1l29 92c-25 20-84 19-111-2Z" fill="url(#coat)" stroke="#755238" stroke-width="5"/>
+    <path d="M220 220c12 22 44 24 58 2" fill="none" stroke="#d8b98d" stroke-width="8"/>
+    <!-- scarf -->
+    <path d="M220 212c12 21 51 24 64-1l8 22c-24 20-64 16-82-4Z" fill="#c85c52"/>
+    <path d="M266 226l-14 58 25 10 12-71Z" fill="#b84d48"/>
+    <!-- head -->
+    <ellipse cx="248" cy="176" rx="39" ry="43" fill="#efb995"/>
+    <path d="M209 174c0-38 27-63 62-51 21 7 31 27 26 51-7-18-25-28-45-25-16 3-27 13-43 25Z" fill="#6b4a32"/>
+    <path d="M216 155c7-28 23-42 48-38 13 2 24 9 30 20-24-7-52 2-78 18Z" fill="#d0b695"/>
+    <circle cx="236" cy="178" r="3.5" fill="#26384a"/>
+    <circle cx="262" cy="178" r="3.5" fill="#26384a"/>
+    <path d="M239 196c8 7 17 7 24-1" fill="none" stroke="#a85d55" stroke-width="3" stroke-linecap="round"/>
+    <!-- arms -->
+    <path d="M205 238c-16 25-13 57 2 75l18-8c-11-18-12-38-2-57Z" fill="#9d7954"/>
+    <path d="M291 244c18 19 23 41 18 70l-18 2c-2-24-8-40-24-55Z" fill="#a27c55"/>
+    <!-- phone -->
+    <rect x="300" y="251" width="28" height="50" rx="6" fill="#26384a" transform="rotate(-12 300 251)"/>
+    <rect x="304" y="258" width="20" height="34" rx="3" fill="#87c8e8" transform="rotate(-12 304 258)"/>
+  </g>
+
+  <!-- lantern -->
+  <g class="lantern-glow" filter="url(#shadow)">
+    <ellipse cx="205" cy="281" rx="38" ry="44" fill="#ffe7a3" opacity=".28"/>
+    <path d="M204 238c-15 0-24 9-24 21v28h48v-28c0-12-9-21-24-21Z" fill="#bd7442" stroke="#70482f" stroke-width="5"/>
+    <rect x="188" y="260" width="34" height="41" rx="5" fill="#fff0a8" stroke="#70482f" stroke-width="4"/>
+    <path d="M204 238c-15-19-2-32 10-24 8 6 5 17-4 20" fill="none" stroke="#70482f" stroke-width="5"/>
+    <circle cx="205" cy="280" r="12" fill="#ffd166"/>
+  </g>
+
+  <!-- friendly robot -->
+  <g class="float" filter="url(#shadow)">
+    <ellipse cx="446" cy="366" rx="58" ry="10" fill="#657b88" opacity=".22"/>
+    <rect x="408" y="240" width="76" height="68" rx="29" fill="#edf8ff" stroke="#72a8c3" stroke-width="5"/>
+    <rect x="416" y="252" width="60" height="42" rx="21" fill="#263a4b"/>
+    <g fill="#75d9ff">
+      <rect x="427" y="264" width="10" height="18" rx="5"/>
+      <rect x="455" y="264" width="10" height="18" rx="5"/>
+    </g>
+    <circle cx="446" cy="327" r="18" fill="#edf8ff" stroke="#72a8c3" stroke-width="5"/>
+    <path d="M446 317c7 5 10 12 8 21" fill="none" stroke="#72a8c3" stroke-width="4"/>
+    <path d="M446 310v-25" stroke="#72a8c3" stroke-width="5"/>
+    <circle cx="446" cy="279" r="5" fill="#ffb95a"/>
+    <g class="robot-wave">
+      <path d="M482 276l25-24" stroke="#72a8c3" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="510" cy="248" r="9" fill="#edf8ff" stroke="#72a8c3" stroke-width="5"/>
+    </g>
+    <path d="M410 278l-22 21" stroke="#72a8c3" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="386" cy="302" r="8" fill="#edf8ff" stroke="#72a8c3" stroke-width="5"/>
+  </g>
+
+  <!-- foreground mist -->
+  <g class="steam" fill="#fff" opacity=".5">
+    <ellipse cx="155" cy="178" rx="54" ry="16"/>
+    <ellipse cx="360" cy="148" rx="44" ry="12"/>
+  </g>
+</svg>

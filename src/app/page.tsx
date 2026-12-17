@@ -1,114 +1,218 @@
-import Link from "next/link";
-import { Clock, FileCheck2, MapPin, MessageSquare, ShieldAlert, Train } from "lucide-react";
+"use client";
 
-const featureCards = [
-  {
-    title: "1. Journey & Fog Outlook",
-    description:
-      "Track train, flight, or bus delays alongside explainable Open-Meteo fog risk scores for origin, route, and destination.",
-    icon: Clock,
-    href: "/",
-    ownerHint: "Track 1 (Frontend Core) + Track 5 (Weather & Fog)",
-  },
-  {
-    title: "2. Rule Search (RAG) & Deadlines",
-    description:
-      "Cited IRCTC (Apr 2026) and DGCA (Mar 2026) refund/TDR windows with deterministic deadlines and a Rules last verified badge.",
-    icon: FileCheck2,
-    href: "/",
-    ownerHint: "Track 4 (RAG Pipeline) + Track 7 (Agent & Deadlines)",
-  },
-  {
-    title: "3. Train & Flight Alternatives",
-    description:
-      "Compare seat/waitlist availability and flight fares on offer with explicit SIMULATED labels when mock mode is active.",
-    icon: Train,
-    href: "/alternatives",
-    ownerHint: "Track 2 (Maps/UI) + Track 6 (Train & Flight Adapters)",
-  },
-  {
-    title: "4. Fog-Safe & Less Crowded Routes",
-    description:
-      "Ranked road alternatives combining OSRM/TomTom routes, visibility forecasts, traffic delays, and traveller crowd reports.",
-    icon: MapPin,
-    href: "/routes",
-    ownerHint: "Track 2 (Maps UI) + Track 5 (Routing & Places)",
-  },
-];
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { CloudFog, ExternalLink, Info } from "lucide-react";
+import { CopilotChat } from "@/components/copilot/CopilotChat";
+import { AdviceDashboard } from "@/components/journey/AdviceDashboard";
+import { JourneyForm } from "@/components/journey/JourneyForm";
+import { ShareLinkCard } from "@/components/journey/ShareLinkCard";
+import { SafeIllustration, SoftMotionStyles } from "@/components/journey/SoftMotion";
+import { TRANSLATIONS, useLanguage } from "@/components/journey/i18n";
+import {
+  cacheDemoShare,
+  createDemoAdvice,
+  createDemoJourney,
+  normalizeAdvicePayload,
+  type JourneyWithShare,
+  type NormalizedAdvice,
+} from "@/components/journey/types";
 
 export default function HomePage() {
+  const [lang] = useLanguage();
+  const t = TRANSLATIONS[lang].hero;
+
+  const [activeJourney, setActiveJourney] = useState<JourneyWithShare>(() =>
+    createDemoJourney()
+  );
+  const [advice, setAdvice] = useState<NormalizedAdvice | null>(() => createDemoAdvice());
+  const [isInitialDemo, setIsInitialDemo] = useState(true);
+  const [loadingAdvice, setLoadingAdvice] = useState(false);
+  const [rulesLastVerified, setRulesLastVerified] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function fetchRules() {
+      try {
+        const res = await fetch("/api/rules/status", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) as Record<string, unknown>;
+        if (cancelled) return;
+        const verified =
+          (data.lastVerified as string | undefined) ??
+          (data.last_verified as string | undefined);
+        if (verified) {
+          setRulesLastVerified(verified);
+        }
+      } catch {
+        // Graceful fallback when endpoint is offline
+      }
+    }
+
+    fetchRules();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const fetchAdviceForJourney = useCallback(async (journey: JourneyWithShare) => {
+    setLoadingAdvice(true);
+    try {
+      const res = await fetch(`/api/journeys/${encodeURIComponent(journey.id)}/advice`, {
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP_${res.status}`);
+      }
+      const raw = (await res.json()) as Record<string, unknown>;
+      const normalized = normalizeAdvicePayload(raw, journey);
+      const nextAdvice = normalized ?? createDemoAdvice(journey);
+      setAdvice(nextAdvice);
+      if (journey.shareToken) {
+        cacheDemoShare(journey.shareToken, nextAdvice);
+      }
+    } catch {
+      const demoAdvice = createDemoAdvice(journey);
+      setAdvice(demoAdvice);
+      if (journey.shareToken) {
+        cacheDemoShare(journey.shareToken, demoAdvice);
+      }
+    } finally {
+      setLoadingAdvice(false);
+    }
+  }, []);
+
+  function handleJourneyCreated(journey: JourneyWithShare, usedFallback: boolean) {
+    setActiveJourney(journey);
+    setIsInitialDemo(false);
+
+    if (usedFallback) {
+      const demoAdvice = createDemoAdvice(journey);
+      setAdvice(demoAdvice);
+      if (journey.shareToken) {
+        cacheDemoShare(journey.shareToken, demoAdvice);
+      }
+      return;
+    }
+
+    void fetchAdviceForJourney(journey);
+  }
+
+  function handleRefreshAdvice() {
+    if (!activeJourney) return;
+    if (isInitialDemo) {
+      setAdvice(createDemoAdvice(activeJourney));
+      return;
+    }
+    void fetchAdviceForJourney(activeJourney);
+  }
+
+  const activeShareToken =
+    advice?.shareToken || activeJourney?.shareToken || activeJourney?.share_token || "demo-token";
+
   return (
-    <div className="space-y-8">
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-2xl space-y-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-800">
-              <ShieldAlert className="h-3.5 w-3.5" />
-              Rules last verified: Pending RAG ingest (check official sources)
-            </span>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              My 9 PM train shows 6 hours late. Do I wait, rebook, or cancel?
-            </h1>
-            <p className="text-sm text-slate-600 sm:text-base">
-              Setu combines live visibility &amp; fog risk, journey status, train/flight alternatives,
-              and official Indian Railways / DGCA refund rules into one clear action and deadline.
-            </p>
-          </div>
+    <>
+      <SoftMotionStyles />
+      <div className="space-y-6 pb-8">
+        {/* Hero / Welcome Card (prominent with illustration when no active journey submitted yet) */}
+        {isInitialDemo ? (
+          <section className="setu-fade-up relative overflow-hidden rounded-3xl border border-sky-100/90 bg-gradient-to-br from-white via-sky-50/60 to-indigo-50/40 p-6 shadow-[0_12px_40px_rgb(15,23,42,0.04)] sm:p-8">
+            <div
+              aria-hidden="true"
+              className="setu-mist-drift pointer-events-none -right-12 -top-12 absolute h-52 w-52 rounded-full bg-sky-200/35 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="setu-mist-drift pointer-events-none -bottom-14 left-10 absolute h-44 w-44 rounded-full bg-amber-100/45 blur-3xl"
+            />
 
-          <div className="flex flex-col gap-2 text-xs text-slate-500">
-            <Link
-              href="/share/demo-token"
-              className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 font-medium text-slate-700 hover:bg-slate-100"
-            >
-              Preview Family Share Link →
-            </Link>
-          </div>
-        </div>
+            <div className="relative grid items-center gap-6 lg:grid-cols-12">
+              <div className="space-y-3 lg:col-span-7">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-100/80 px-3.5 py-1 text-xs font-semibold text-sky-900 ring-1 ring-sky-200/70">
+                  <CloudFog className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t.badge}
+                </span>
+                <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+                  {t.title}
+                </h1>
+                <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                  {t.description}
+                </p>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4">
-            <h2 className="text-sm font-semibold text-slate-900">Journey Watcher Form (Scaffold)</h2>
-            <p className="mt-1 text-xs text-slate-600">
-              Submits to <code className="rounded bg-slate-200 px-1">POST /api/journeys</code> with
-              mode (Train / Flight / Bus), train/flight number, origin, destination, departure time,
-              and Telegram / family alert settings.
-            </p>
-          </div>
-          <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4">
-            <h2 className="flex items-center gap-1.5 text-sm font-semibold text-slate-900">
-              <MessageSquare className="h-4 w-4 text-sky-600" />
-              Copilot Chat &amp; Recommendation (Scaffold)
-            </h2>
-            <p className="mt-1 text-xs text-slate-600">
-              Calls <code className="rounded bg-slate-200 px-1">POST /api/chat</code> and{" "}
-              <code className="rounded bg-slate-200 px-1">GET /api/journeys/[id]/advice</code> for
-              Situation, Outlook, Action, Deadline, Citations, and Checklist.
-            </p>
-          </div>
-        </div>
-      </section>
+                <div className="pt-1">
+                  <Link
+                    href={`/share/${encodeURIComponent(activeShareToken)}`}
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-sky-200/80 bg-white/90 px-4 py-2 text-xs font-semibold text-slate-800 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow active:scale-95"
+                  >
+                    <span>{t.previewShare}</span>
+                    <ExternalLink className="h-3.5 w-3.5 text-sky-600" aria-hidden="true" />
+                  </Link>
+                </div>
 
-      <section className="grid gap-4 sm:grid-cols-2">
-        {featureCards.map((card) => {
-          const Icon = card.icon;
-          return (
-            <Link
-              key={card.title}
-              href={card.href}
-              className="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-sky-300"
-            >
-              <div className="flex items-center gap-2.5">
-                <Icon className="h-5 w-5 text-sky-600" />
-                <h3 className="font-semibold text-slate-900 group-hover:text-sky-700">
-                  {card.title}
-                </h3>
+                <div className="flex items-start gap-2.5 rounded-2xl border border-sky-200/70 bg-white/80 px-4 py-3 text-xs leading-relaxed text-sky-900 backdrop-blur-sm">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" aria-hidden="true" />
+                  <span>{t.demoNotice}</span>
+                </div>
               </div>
-              <p className="mt-2 text-sm text-slate-600">{card.description}</p>
-              <p className="mt-3 text-xs font-medium text-slate-400">{card.ownerHint}</p>
+
+              <div className="lg:col-span-5">
+                <div className="overflow-hidden rounded-2xl border border-sky-100 bg-white/80 p-1.5 shadow-md">
+                  <SafeIllustration
+                    src="/images/hero-fog-station.svg"
+                    alt={t.imageAlt}
+                    width={640}
+                    height={400}
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 440px"
+                    className="h-auto w-full rounded-xl object-cover transition-transform duration-500 hover:scale-[1.025]"
+                    fallbackIcon={<CloudFog className="h-10 w-10 text-sky-600" aria-hidden="true" />}
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+        ) : (
+          <section className="setu-fade-up flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-sky-100/90 bg-gradient-to-r from-white via-sky-50/50 to-indigo-50/30 px-6 py-4 shadow-sm">
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-sky-100 text-sky-700">
+                <CloudFog className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <h1 className="text-base font-bold text-slate-900 sm:text-lg">{t.title}</h1>
+                <p className="text-xs text-slate-600">{t.description}</p>
+              </div>
+            </div>
+            <Link
+              href={`/share/${encodeURIComponent(activeShareToken)}`}
+              className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-sky-200/80 bg-white px-4 py-1.5 text-xs font-semibold text-slate-800 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow"
+            >
+              <span>{t.previewShare}</span>
+              <ExternalLink className="h-3.5 w-3.5 text-sky-600" aria-hidden="true" />
             </Link>
-          );
-        })}
-      </section>
-    </div>
+          </section>
+        )}
+
+        {/* Full-Width Journey Tracker Form */}
+        <JourneyForm
+          onJourneyCreated={handleJourneyCreated}
+          activeJourney={activeJourney}
+        />
+
+        {/* Full-Width Advice Dashboard (Action, Situation, Fog Outlook, Deadline, Full-Width Rule Citations, Checklist) */}
+        <AdviceDashboard
+          advice={advice}
+          loading={loadingAdvice}
+          onRefresh={handleRefreshAdvice}
+          rulesLastVerified={rulesLastVerified}
+        />
+
+        {/* Full-Width Fog Journey Copilot Chat */}
+        <CopilotChat activeJourney={activeJourney} activeAdvice={advice} />
+
+        {/* Full-Width Read-Only Family Share Card */}
+        <ShareLinkCard shareToken={activeShareToken} />
+      </div>
+    </>
   );
 }

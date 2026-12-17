@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" role="img" aria-labelledby="title">
+  <title id="title">Family live journey sharing</title>
+  <rect width="480" height="300" rx="24" fill="#eff6ff"/>
+  <path d="M54 228C84 178 134 146 240 146c106 0 156 32 186 82" fill="none" stroke="#bfdbfe" stroke-width="16" stroke-linecap="round"/>
+  <g>
+    <circle cx="118" cy="128" r="34" fill="#38bdf8"/>
+    <circle cx="240" cy="98" r="40" fill="#6366f1"/>
+    <circle cx="362" cy="128" r="34" fill="#14b8a6"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="118" cy="118" r="10"/>
+    <rect x="101" y="132" width="34" height="31" rx="15"/>
+    <circle cx="240" cy="86" r="12"/>
+    <rect x="220" y="102" width="40" height="36" rx="18"/>
+    <circle cx="362" cy="118" r="10"/>
+    <rect x="345" y="132" width="34" height="31" rx="15"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84 220l34-34 28 28 44-44"/>
+    <circle cx="84" cy="220" r="5" fill="#fff"/>
+    <circle cx="118" cy="186" r="5" fill="#fff"/>
+    <circle cx="146" cy="214" r="5" fill="#fff"/>
+    <circle cx="190" cy="170" r="5" fill="#fff"/>
+  </g>
+  <rect x="210" y="188" width="150" height="56" rx="28" fill="#fff" stroke="#dbeafe" stroke-width="3"/>
+  <circle cx="236" cy="216" r="10" fill="#22c55e"/>
+  <text x="255" y="221" fill="#334155" font-family="Arial,sans-serif" font-size="16" font-weight="700">Live update</text>
+</svg>
