@@ -1,0 +1,4 @@
+[
+  { "id": "sample-train", "source_name": "SAMPLE (not official): train rules", "url": "https://www.irctc.co.in/", "transport_mode": "train", "effective_date": "unknown", "format": "text", "file": "data/rules-sample/train.md" },
+  { "id": "sample-flight", "source_name": "SAMPLE (not official): flight rules", "url": "https://www.dgca.gov.in/", "transport_mode": "flight", "effective_date": "unknown", "format": "text", "file": "data/rules-sample/flight.md" }
+]

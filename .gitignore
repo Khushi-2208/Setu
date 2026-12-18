@@ -36,3 +36,6 @@ next-env.d.ts
 # Local SQLite / vector caches if added later
 *.db
 *.sqlite
+# RAG runtime-generated files
+/data/.rag-store.json
+/data/.rag-changelog.json
