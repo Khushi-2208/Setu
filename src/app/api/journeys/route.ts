@@ -30,3 +30,4 @@ export async function POST(req: Request) {
 
   return NextResponse.json(journey, { status: 201 });
 }
+
