@@ -1,27 +1,16 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { searchRules } from "@/server/rag/search";
+import { chat } from "@/server/agent/copilot";
 
 const chatSchema = z.object({
-  message: z.string().min(1),
-  journey_id: z.string().optional(),
+  message: z.string().trim().min(1).max(2000),
+  journey_id: z.string().max(100).optional(),
 });
 
 export async function POST(req: Request) {
-  const body = await req.json();
-  const parsed = chatSchema.safeParse(body);
-
+  const parsed = chatSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
-    return NextResponse.json({ error: "Message is required" }, { status: 400 });
+    return NextResponse.json({ error: "A message of up to 2000 characters is required" }, { status: 400 });
   }
-
-  // Track 7: invoke LLM with tool calls + RAG context-only grounding
-  const rules = await searchRules(parsed.data.message);
-
-  return NextResponse.json({
-    reply:
-      "Copilot scaffold active. Connect Gemini/Bedrock + tool calling in src/server/agent/copilot.ts. No official rule chunks ingested yet — verify refund rules on official IRCTC/DGCA portals.",
-    citations: rules.citations,
-    last_verified: rules.last_verified,
-  });
+  return NextResponse.json(await chat(parsed.data.message, parsed.data.journey_id));
 }

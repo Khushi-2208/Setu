@@ -1,9 +1,17 @@
 import { NextResponse } from "next/server";
+import { checkDatabaseHealth } from "@/server/db/client";
 
 export async function GET() {
-  return NextResponse.json({
-    status: "ok",
-    service: "setu-nextjs-fullstack",
-    timestamp: new Date().toISOString(),
-  });
+  const database = await checkDatabaseHealth();
+  const status = database.connected ? "ok" : "degraded";
+
+  return NextResponse.json(
+    {
+      status,
+      service: "setu-nextjs-fullstack",
+      database,
+      timestamp: new Date().toISOString(),
+    },
+    { status: database.connected ? 200 : 503 }
+  );
 }

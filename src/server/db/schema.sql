@@ -18,9 +18,19 @@ CREATE TABLE IF NOT EXISTS journeys (
   destination TEXT NOT NULL,
   depart_time TIMESTAMPTZ NOT NULL,
   status TEXT DEFAULT 'scheduled',
+  delay_minutes INTEGER DEFAULT 0,
   share_token TEXT UNIQUE,
-  last_checked TIMESTAMPTZ
+  share_expires_at TIMESTAMPTZ,
+  last_checked TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Safe idempotent migrations for databases created with the initial starter schema
+ALTER TABLE journeys ADD COLUMN IF NOT EXISTS delay_minutes INTEGER DEFAULT 0;
+ALTER TABLE journeys ADD COLUMN IF NOT EXISTS share_expires_at TIMESTAMPTZ;
+ALTER TABLE journeys ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+CREATE INDEX IF NOT EXISTS idx_journeys_share_token ON journeys(share_token);
 
 CREATE TABLE IF NOT EXISTS documents (
   id TEXT PRIMARY KEY,
@@ -56,6 +66,9 @@ CREATE TABLE IF NOT EXISTS crowd_reports (
   votes INTEGER DEFAULT 0
 );
 
+CREATE INDEX IF NOT EXISTS idx_crowd_reports_created_votes
+  ON crowd_reports(created_at DESC, votes);
+
 CREATE TABLE IF NOT EXISTS alerts (
   id TEXT PRIMARY KEY,
   journey_id TEXT REFERENCES journeys(id) ON DELETE CASCADE,
@@ -63,3 +76,5 @@ CREATE TABLE IF NOT EXISTS alerts (
   sent_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   channel TEXT NOT NULL
 );
+
+CREATE INDEX IF NOT EXISTS idx_alerts_journey_id ON alerts(journey_id);
