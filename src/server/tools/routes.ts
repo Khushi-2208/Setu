@@ -207,7 +207,9 @@ async function getRelevantCrowdReportCount(
   toName: string
 ): Promise<number> {
   const supabaseUrl = process.env.SUPABASE_URL?.trim();
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  const serviceKey =
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
+    process.env.SUPABASE_SECRET_KEY?.trim();
   if (!supabaseUrl || !serviceKey) {
     return 0;
   }

@@ -144,6 +144,80 @@ export async function signUpUser(params: {
   };
 }
 
+export async function confirmSignUpUser(params: {
+  email: string;
+  code: string;
+}): Promise<{ message: string }> {
+  const clientId = process.env.AWS_COGNITO_CLIENT_ID?.trim();
+  const userPoolId = process.env.AWS_COGNITO_USER_POOL_ID?.trim();
+  const clientSecret = process.env.AWS_COGNITO_CLIENT_SECRET?.trim();
+  const email = params.email.trim().toLowerCase();
+
+  if (!clientId || !userPoolId) {
+    return { message: "Confirmed in local demo mode." };
+  }
+
+  const secretHash = computeSecretHash(email, clientId, clientSecret);
+  const body: Record<string, unknown> = {
+    ClientId: clientId,
+    Username: email,
+    ConfirmationCode: params.code.trim(),
+  };
+  if (secretHash) body.SecretHash = secretHash;
+
+  const res = await fetch(cognitoEndpoint(), {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-amz-json-1.1",
+      "X-Amz-Target": "AWSCognitoIdentityProviderService.ConfirmSignUp",
+    },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(10000),
+  });
+
+  const data = (await res.json().catch(() => ({}))) as { message?: string; __type?: string };
+  if (!res.ok) {
+    throw new Error(data.message || data.__type || "Invalid or expired verification code.");
+  }
+
+  return { message: "Email verified with AWS Cognito! Signing you in..." };
+}
+
+export async function resendConfirmationCode(emailInput: string): Promise<{ message: string }> {
+  const clientId = process.env.AWS_COGNITO_CLIENT_ID?.trim();
+  const userPoolId = process.env.AWS_COGNITO_USER_POOL_ID?.trim();
+  const clientSecret = process.env.AWS_COGNITO_CLIENT_SECRET?.trim();
+  const email = emailInput.trim().toLowerCase();
+
+  if (!clientId || !userPoolId) {
+    return { message: "No code needed in local demo mode." };
+  }
+
+  const secretHash = computeSecretHash(email, clientId, clientSecret);
+  const body: Record<string, unknown> = {
+    ClientId: clientId,
+    Username: email,
+  };
+  if (secretHash) body.SecretHash = secretHash;
+
+  const res = await fetch(cognitoEndpoint(), {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-amz-json-1.1",
+      "X-Amz-Target": "AWSCognitoIdentityProviderService.ResendConfirmationCode",
+    },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(10000),
+  });
+
+  const data = (await res.json().catch(() => ({}))) as { message?: string; __type?: string };
+  if (!res.ok) {
+    throw new Error(data.message || data.__type || "Could not resend confirmation code.");
+  }
+
+  return { message: "A new verification code has been sent to your email." };
+}
+
 export async function loginUser(params: {
   email: string;
   password: string;
