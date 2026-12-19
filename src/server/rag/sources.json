@@ -1,17 +1,90 @@
 [
   {
-    "source_name": "Indian Railways Refund & TDR Rules (verify April 2026 cancellation windows)",
-    "url": "https://www.indianrailways.gov.in/",
-    "transport_mode": "train"
+    "document_id": "railway-refund-rules-2015-amended-2026",
+    "source_name": "Railway Passengers Cancellation of Ticket and Refund of Fare Rules 2015 with 2026 Amendment",
+    "url": "https://www.thc.nic.in/Central%20Governmental%20Rules/Railways%20Passengers%20%28%20Cancellation%20of%20Ticket%20and%20Refund%20of%20Fare%29%20Rules%2C%202015..pdf",
+    "transport_mode": "train",
+    "effective_date": "2026-01-16",
+    "format": "pdf"
   },
   {
-    "source_name": "IRCTC Official Portal",
-    "url": "https://www.irctc.co.in/",
-    "transport_mode": "train"
+    "document_id": "irctc-cancellation-refund-guidance",
+    "source_name": "IRCTC E-Ticket Cancellation and TDR Refund Guidance",
+    "url": "https://contents.irctc.co.in/en/CancellationRulesforIRCTCTrain.pdf",
+    "transport_mode": "train",
+    "effective_date": "2026-04-01",
+    "format": "pdf"
   },
   {
-    "source_name": "DGCA Passenger Rights & Refund Rules (verify March 2026 update)",
-    "url": "https://www.dgca.gov.in/",
-    "transport_mode": "flight"
+    "document_id": "irctc-tdr-filing-rules",
+    "source_name": "IRCTC Ticket Deposit Receipt (TDR) Filing Rules & Reasons",
+    "url": "https://contents.irctc.co.in/en/TDR_Rules.pdf",
+    "transport_mode": "train",
+    "effective_date": "2026-04-01",
+    "format": "pdf"
+  },
+  {
+    "document_id": "indian-railways-passenger-refund-portal",
+    "source_name": "Indian Railways Official Portal — Refund & Passenger Services",
+    "url": "https://indianrailways.gov.in/railwayboard/view_section.jsp?lang=0&id=0,1,304,366,537,2989",
+    "transport_mode": "train",
+    "effective_date": "2026-04-01",
+    "format": "html"
+  },
+  {
+    "document_id": "dgca-car-series-m-part-ii-2026",
+    "source_name": "DGCA CAR Section 3 Series M Part II - Refund of Airline Tickets (March 2026)",
+    "url": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=cuYJ%2FdQQ6Gx93z%2Fwchd5xw%3D%3D&flag=iframeAttachView",
+    "transport_mode": "flight",
+    "effective_date": "2026-03-26",
+    "format": "pdf"
+  },
+  {
+    "document_id": "dgca-car-series-m-part-iv-2023",
+    "source_name": "DGCA CAR Section 3 Series M Part IV - Denied Boarding, Delays and Cancellations",
+    "url": "https://www.dgca.gov.in/digigov-portal/Upload?attachId=we1PSlOuQhYdHcwKKrm7ew%3D%3D&baseLocale=en_US&flag=iframeAttachView",
+    "transport_mode": "flight",
+    "effective_date": "2023-02-15",
+    "format": "pdf"
+  },
+  {
+    "document_id": "dgca-passenger-charter",
+    "source_name": "Ministry of Civil Aviation / DGCA Passenger Charter of Rights",
+    "url": "https://www.civilaviation.gov.in/sites/default/files/Passenger%20Charter%20of%20Rights.pdf",
+    "transport_mode": "flight",
+    "effective_date": "2026-03-26",
+    "format": "pdf"
+  },
+  {
+    "document_id": "air-india-fog-disruption-policy",
+    "source_name": "Air India FogCare & Weather Disruption Policy",
+    "url": "https://www.airindia.com/in/en/travel-information/fog-care.html",
+    "transport_mode": "flight",
+    "effective_date": "2026-12-01",
+    "format": "html"
+  },
+  {
+    "document_id": "indigo-flight-delay-cancellation-policy",
+    "source_name": "IndiGo Plan B — Flight Delay & Cancellation Assistance",
+    "url": "https://www.goindigo.in/plan-b.html",
+    "transport_mode": "flight",
+    "effective_date": "2026-03-26",
+    "format": "html"
+  },
+  {
+    "document_id": "upsrtc-online-cancellation-refund-policy",
+    "source_name": "UPSRTC Official Online Bus Ticket Cancellation & Refund Terms",
+    "url": "https://www.upsrtconline.co.in/ticket-cancellation-policy",
+    "transport_mode": "bus",
+    "effective_date": "2026-01-01",
+    "format": "html"
+  },
+  {
+    "document_id": "rsrtc-bus-cancellation-refund-rules",
+    "source_name": "RSRTC Official Bus Ticket Cancellation & Refund Policy",
+    "url": "https://rsrtconline.rajasthan.gov.in/busenquiry/cancellationRules",
+    "transport_mode": "bus",
+    "effective_date": "2026-01-01",
+    "format": "html"
   }
 ]

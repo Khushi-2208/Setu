@@ -1,9 +1,20 @@
 import { NextResponse } from "next/server";
-import sources from "@/server/rag/sources.json";
+import { getRulesStatusSummary } from "@/server/rag/search";
 
 export async function GET() {
-  return NextResponse.json({
-    last_verified: "Not yet ingested",
-    documents: sources,
-  });
+  try {
+    const status = await getRulesStatusSummary();
+    return NextResponse.json(status);
+  } catch (error) {
+    console.error("GET /api/rules/status error:", error);
+    return NextResponse.json(
+      {
+        error: error instanceof Error ? error.message : "Failed to load rules status",
+        last_verified: "Unavailable",
+        documents: [],
+        changelog: [],
+      },
+      { status: 500 }
+    );
+  }
 }
