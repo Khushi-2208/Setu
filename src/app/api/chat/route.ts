@@ -1,44 +1,16 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { runCopilotChat } from "@/server/agent/copilot";
+import { chat } from "@/server/agent/copilot";
 
 const chatSchema = z.object({
   message: z.string().trim().min(1).max(2000),
-  journey_id: z.string().trim().min(1).optional(),
-  journeyId: z.string().trim().min(1).optional(),
-  language: z.string().trim().min(2).max(12).optional(),
+  journey_id: z.string().max(100).optional(),
 });
 
 export async function POST(req: Request) {
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "Request body must be valid JSON" }, { status: 400 });
-  }
-
-  const parsed = chatSchema.safeParse(body);
+  const parsed = chatSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) {
-    return NextResponse.json(
-      { error: "Message is required", details: parsed.error.flatten() },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "A message of up to 2000 characters is required" }, { status: 400 });
   }
-
-  try {
-    const journeyId = parsed.data.journey_id ?? parsed.data.journeyId;
-    const result = await runCopilotChat({
-      message: parsed.data.message,
-      journeyId,
-      language: parsed.data.language,
-    });
-
-    return NextResponse.json(result);
-  } catch (error) {
-    console.error("POST /api/chat error:", error);
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Failed to generate copilot response" },
-      { status: 500 }
-    );
-  }
+  return NextResponse.json(await chat(parsed.data.message, parsed.data.journey_id));
 }

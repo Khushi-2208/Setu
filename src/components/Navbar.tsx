@@ -62,6 +62,7 @@ export function Navbar() {
     { href: "/alternatives", label: t.alternatives },
     { href: "/routes", label: t.routes },
     { href: "/nearby", label: t.nearby },
+    { href: "/landing", label: lang === "hi" ? "परिचय" : "About" },
   ];
 
   const isPendingVerification =
@@ -169,6 +170,20 @@ export function Navbar() {
               )}
               <span className="leading-snug">{badgeText}</span>
             </span>
+
+            {/* Auth links */}
+            <Link
+              href="/login"
+              className="rounded-full px-3 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+            >
+              {lang === "hi" ? "लॉग इन" : "Log in"}
+            </Link>
+            <Link
+              href="/signup"
+              className="rounded-full bg-sky-700 px-3 py-1 text-xs font-semibold text-white transition hover:bg-sky-800"
+            >
+              {lang === "hi" ? "साइन अप" : "Sign up"}
+            </Link>
 
             {/* Desktop language toggle */}
             <div

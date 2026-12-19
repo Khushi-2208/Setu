@@ -1,110 +1,76 @@
-export const DEFAULT_EMBEDDING_MODEL =
-  process.env.GEMINI_EMBEDDING_MODEL?.trim() || "gemini-embedding-001";
-export const EMBEDDING_DIMENSIONS = 768;
-export const EMBEDDER_ID = `${DEFAULT_EMBEDDING_MODEL}:${EMBEDDING_DIMENSIONS}`;
+export type EmbeddingTask = "document" | "query";
 
-const GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta";
-const EMBED_TIMEOUT_MS = 15000;
-
-export type EmbeddingTaskType = "RETRIEVAL_DOCUMENT" | "RETRIEVAL_QUERY";
-
-function getGeminiApiKey(): string {
-  const key = process.env.GOOGLE_GENERATIVE_AI_API_KEY?.trim();
-  if (!key) {
-    throw new Error("GOOGLE_GENERATIVE_AI_API_KEY is not configured");
-  }
-  return key;
+export interface Embedder {
+    id: string;
+    /** Matches below this cosine similarity are treated as "nothing relevant". */
+    minScore: number;
+    embed(texts: string[], task: EmbeddingTask): Promise<number[][]>;
 }
 
-export async function embedText(
-  text: string,
-  taskType: EmbeddingTaskType = "RETRIEVAL_QUERY"
-): Promise<number[]> {
-  const apiKey = getGeminiApiKey();
-  const modelName = DEFAULT_EMBEDDING_MODEL.replace(/^models\//, "");
-  const url = `${GEMINI_API_BASE}/models/${encodeURIComponent(modelName)}:embedContent?key=${encodeURIComponent(apiKey)}`;
+export class GeminiEmbedder implements Embedder {
+    readonly id: string;
+    // Starting value only. Tune it with your 10 test questions.
+    readonly minScore = 0.55;
 
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: `models/${modelName}`,
-      content: { parts: [{ text }] },
-      taskType,
-      outputDimensionality: EMBEDDING_DIMENSIONS,
-    }),
-    cache: "no-store",
-    signal: AbortSignal.timeout(EMBED_TIMEOUT_MS),
-  });
+    constructor(
+        private apiKey: string,
+        private model = process.env.GEMINI_EMBEDDING_MODEL || "gemini-embedding-001",
+        private dimensions = 768, // matches VECTOR(768) in schema.sql
+        private fetchFn: typeof fetch = fetch
+    ) {
+        this.id = `${model}:${dimensions}`;
+    }
 
-  if (!res.ok) {
-    const body = await res.text().catch(() => "");
-    throw new Error(`Gemini embedContent failed (HTTP ${res.status}): ${body.slice(0, 200)}`);
-  }
-
-  const data = (await res.json()) as { embedding?: { values?: number[] } };
-  const values = data.embedding?.values;
-  if (!Array.isArray(values) || values.length !== EMBEDDING_DIMENSIONS) {
-    throw new Error(
-      `Unexpected embedding dimensionality: got ${values?.length ?? 0}, expected ${EMBEDDING_DIMENSIONS}`
-    );
-  }
-  return values;
+    async embed(texts: string[], task: EmbeddingTask): Promise<number[][]> {
+        const vectors: number[][] = [];
+        for (let i = 0; i < texts.length; i += 100) {
+            const res = await this.fetchFn(
+                `https://generativelanguage.googleapis.com/v1beta/models/${this.model}:batchEmbedContents`,
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "x-goog-api-key": this.apiKey },
+                    body: JSON.stringify({
+                        requests: texts.slice(i, i + 100).map((text) => ({
+                            model: `models/${this.model}`,
+                            content: { parts: [{ text }] },
+                            taskType: task === "query" ? "RETRIEVAL_QUERY" : "RETRIEVAL_DOCUMENT",
+                            outputDimensionality: this.dimensions,
+                        })),
+                    }),
+                }
+            );
+            if (!res.ok) throw new Error(`Gemini embeddings ${res.status}: ${await res.text()}`);
+            const json = (await res.json()) as { embeddings: { values: number[] }[] };
+            vectors.push(...json.embeddings.map((e) => e.values));
+        }
+        return vectors;
+    }
 }
 
-export async function embedBatch(
-  texts: string[],
-  taskType: EmbeddingTaskType = "RETRIEVAL_DOCUMENT"
-): Promise<number[][]> {
-  if (texts.length === 0) return [];
+/** Offline stand-in that matches on shared words. For development and tests, not for real answers. */
+export class KeywordEmbedder implements Embedder {
+    readonly id = "keyword-mock:512";
+    readonly minScore = 0.12;
 
-  const apiKey = getGeminiApiKey();
-  const modelName = DEFAULT_EMBEDDING_MODEL.replace(/^models\//, "");
-  const url = `${GEMINI_API_BASE}/models/${encodeURIComponent(modelName)}:batchEmbedContents?key=${encodeURIComponent(apiKey)}`;
-
-  const batchSize = 25;
-  const allEmbeddings: number[][] = [];
-
-  for (let i = 0; i < texts.length; i += batchSize) {
-    const slice = texts.slice(i, i + batchSize);
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        requests: slice.map((text) => ({
-          model: `models/${modelName}`,
-          content: { parts: [{ text }] },
-          taskType,
-          outputDimensionality: EMBEDDING_DIMENSIONS,
-        })),
-      }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(EMBED_TIMEOUT_MS * 2),
-    });
-
-    if (!res.ok) {
-      // Fallback to sequential single calls if batch endpoint rejects
-      for (const item of slice) {
-        allEmbeddings.push(await embedText(item, taskType));
-      }
-      continue;
+    async embed(texts: string[]): Promise<number[][]> {
+        return texts.map((text) => {
+            const vector = new Array<number>(512).fill(0);
+            for (const word of text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? []) {
+                if (STOP_WORDS.has(word)) continue;
+                let h = 0;
+                for (const c of word.replace(/(ing|ed|s)$/, "")) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+                vector[h % 512] += 1;
+            }
+            return vector;
+        });
     }
+}
 
-    const json = (await res.json()) as {
-      embeddings?: Array<{ values?: number[] }>;
-    };
-    const embeddings = json.embeddings ?? [];
-    if (embeddings.length !== slice.length) {
-      throw new Error("Gemini batchEmbedContents count mismatch");
-    }
+const STOP_WORDS = new Set(
+    "a an and are as at be by can do for from get how i if in is it my of on or the to what when will with".split(" ")
+);
 
-    for (const emb of embeddings) {
-      if (!Array.isArray(emb.values) || emb.values.length !== EMBEDDING_DIMENSIONS) {
-        throw new Error("Unexpected embedding vector returned by batchEmbedContents");
-      }
-      allEmbeddings.push(emb.values);
-    }
-  }
-
-  return allEmbeddings;
+export function createEmbedder(): Embedder {
+    const key = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+    return key ? new GeminiEmbedder(key) : new KeywordEmbedder();
 }
