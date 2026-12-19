@@ -614,7 +614,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     familyShare: {
       title: "परिवार लाइव यात्रा दृश्य",
       readOnlyBadge: "केवल देखने योग्य लाइव शेयर",
-      reassuringBadge: "आपके परिवार को रीयल-टाइम में अपडेट रखते हुए",
+      reassuringBadge: "परिवार के लिए लाइव अपडेट",
       imageAlt: "परिवार के सदस्यों द्वारा शांत भाव से लाइव यात्रा अपडेट देखने का चित्रण",
       subtitle:
         "यात्री द्वारा साझा किया गया रीड-ओनली पृष्ठ। इसमें लाइव देरी, कोहरा जोखिम और अगला कदम दिखता है।",

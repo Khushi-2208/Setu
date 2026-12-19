@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { Check, Copy, ExternalLink, HeartHandshake, Share2 } from "lucide-react";
 import { TRANSLATIONS, useLanguage } from "./i18n";
@@ -13,6 +14,7 @@ interface ShareLinkCardProps {
 export function ShareLinkCard({ shareToken = "demo-token" }: ShareLinkCardProps) {
   const [lang] = useLanguage();
   const t = TRANSLATIONS[lang].share;
+  const reduceMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
 
   const relativePath = `/share/${encodeURIComponent(shareToken)}`;
@@ -40,13 +42,17 @@ export function ShareLinkCard({ shareToken = "demo-token" }: ShareLinkCardProps)
   }
 
   return (
-    <section
+    <motion.section
       aria-labelledby="share-link-heading"
-      className="setu-fade-up w-full rounded-3xl border border-sky-100/90 bg-gradient-to-br from-white via-sky-50/40 to-indigo-50/30 p-5 shadow-[0_8px_30px_rgb(15,23,42,0.04)] transition-all duration-300 hover:shadow-[0_12px_35px_rgb(14,116,144,0.07)] sm:p-6"
+      initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="w-full rounded-3xl border border-[#D9E1E8] bg-gradient-to-br from-white via-[#F7FAFC] to-[#EDF3F6] p-5 shadow-sm transition-all duration-300 sm:p-6"
     >
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <div className="w-full shrink-0 overflow-hidden rounded-2xl border border-sky-100 bg-white/90 p-1 shadow-sm sm:w-28">
+          <div className="w-full shrink-0 overflow-hidden rounded-2xl border border-[#D9E1E8] bg-white p-1 shadow-sm sm:w-28">
             <SafeIllustration
               src="/images/family-live-share.svg"
               alt={t.imageAlt}
@@ -54,12 +60,12 @@ export function ShareLinkCard({ shareToken = "demo-token" }: ShareLinkCardProps)
               height={160}
               sizes="112px"
               className="h-24 w-full rounded-xl object-cover sm:h-20"
-              fallbackIcon={<HeartHandshake className="h-6 w-6 text-sky-600" aria-hidden="true" />}
+              fallbackIcon={<HeartHandshake className="h-6 w-6 text-[#3A6B88]" aria-hidden="true" />}
             />
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-sky-100/80 text-sky-700 ring-1 ring-sky-200/70 sm:flex">
+            <div className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#E7EFF4] text-[#2E4D60] ring-1 ring-[#D9E1E8] sm:flex">
               <Share2 className="h-4 w-4" aria-hidden="true" />
             </div>
             <div>
@@ -83,7 +89,7 @@ export function ShareLinkCard({ shareToken = "demo-token" }: ShareLinkCardProps)
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-2xl bg-slate-800 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-700 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800"
+              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-2xl bg-[#3A6B88] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2C536B] active:scale-95"
             >
               {copied ? (
                 <>
@@ -108,6 +114,6 @@ export function ShareLinkCard({ shareToken = "demo-token" }: ShareLinkCardProps)
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

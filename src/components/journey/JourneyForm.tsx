@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Bus, CalendarClock, MapPin, Plane, Sparkles, TrainFront } from "lucide-react";
 import type { TransportMode } from "@/types/setu";
 import { TRANSLATIONS, useLanguage } from "./i18n";
@@ -23,6 +24,7 @@ function getDefaultDepartLocal(): string {
 export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
   const [lang] = useLanguage();
   const t = TRANSLATIONS[lang].form;
+  const reduceMotion = useReducedMotion();
 
   const [mode, setMode] = useState<TransportMode>("train");
   const [number, setNumber] = useState("12302");
@@ -128,9 +130,13 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
   }
 
   return (
-    <section
+    <motion.section
       aria-labelledby="journey-form-heading"
-      className="setu-fade-up w-full rounded-3xl border border-sky-100/90 bg-white/90 p-5 shadow-[0_10px_35px_rgb(15,23,42,0.04)] backdrop-blur-sm transition-shadow duration-300 hover:shadow-[0_14px_40px_rgb(14,116,144,0.07)] sm:p-6"
+      initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="w-full rounded-3xl border border-[#D9E1E8] bg-white p-5 shadow-sm backdrop-blur-sm sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -159,7 +165,7 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
                   onClick={() => setMode(m.id)}
                   className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 sm:text-sm ${
                     selected
-                      ? "bg-white text-sky-800 shadow-sm ring-1 ring-sky-200/80"
+                      ? "bg-white text-[#2E4D60] shadow-sm ring-1 ring-[#D9E1E8]"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -173,7 +179,7 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
           <button
             type="button"
             onClick={handleLoadSample}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-sky-200/80 bg-sky-50/80 px-3.5 py-1.5 text-xs font-semibold text-sky-800 transition-all duration-200 hover:-translate-y-0.5 hover:bg-sky-100 active:scale-95"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#D9E1E8] bg-[#E7EFF4] px-3.5 py-1.5 text-xs font-semibold text-[#2E4D60] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#DDE8EF] active:scale-95"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             {t.loadSample}
@@ -263,7 +269,7 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
             <button
               type="submit"
               disabled={submitting}
-              className="flex min-h-[44px] w-full items-center justify-center rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-sky-500 hover:to-indigo-500 hover:shadow-md active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex min-h-[44px] w-full items-center justify-center rounded-2xl bg-[#3A6B88] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2C536B] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? t.submitting : t.submit}
             </button>
@@ -285,6 +291,6 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
           </div>
         )}
       </form>
-    </section>
+    </motion.section>
   );
 }

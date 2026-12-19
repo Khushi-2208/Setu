@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Bot,
   CheckCircle2,
@@ -34,10 +35,10 @@ interface ChatMessage {
 }
 
 const ACTION_BADGE_CLASS: Record<RecommendationAction, string> = {
-  wait: "bg-amber-600 text-white",
-  rebook: "bg-sky-700 text-white",
-  cancel: "bg-rose-600 text-white",
-  switch: "bg-teal-700 text-white",
+  wait: "bg-[#F6EFE2] text-[#7A5B20] border border-[#E3D3B6]",
+  rebook: "bg-[#E7EFF5] text-[#335670] border border-[#C8D8E5]",
+  cancel: "bg-[#F5E8E5] text-[#8C3F35] border border-[#E3C6C1]",
+  switch: "bg-[#E7EFF5] text-[#335670] border border-[#C8D8E5]",
 };
 
 function parseStructuredSectionsFromText(text: string): Partial<StructuredChatPayload> {
@@ -209,6 +210,7 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
   const [lang] = useLanguage();
   const t = TRANSLATIONS[lang].chat;
   const tAdvice = TRANSLATIONS[lang].advice;
+  const reduceMotion = useReducedMotion();
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -286,14 +288,18 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
   }
 
   return (
-    <section
+    <motion.section
       aria-labelledby="copilot-chat-heading"
-      className="setu-fade-up relative flex w-full flex-col overflow-hidden rounded-3xl border border-sky-100/90 bg-white/95 shadow-[0_12px_40px_rgb(15,23,42,0.05)] backdrop-blur-sm"
+      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+      className="relative flex w-full flex-col overflow-hidden rounded-3xl border border-[#D9E1E8] bg-white shadow-sm backdrop-blur-sm"
     >
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-100/80 bg-gradient-to-r from-sky-50/80 via-white to-indigo-50/60 px-5 py-4 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D9E1E8] bg-gradient-to-r from-[#F7FAFC] via-white to-[#EDF3F6] px-5 py-4 sm:px-6">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-100 to-indigo-100 text-sky-700 ring-1 ring-sky-200/80">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#E7EFF4] text-[#2E4D60] ring-1 ring-[#D9E1E8]">
             <Bot className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
@@ -357,7 +363,7 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
           if (msg.role === "user") {
             return (
               <div key={msg.id} className="setu-pop-in flex items-start justify-end gap-3">
-                <div className="max-w-2xl rounded-3xl rounded-tr-md bg-gradient-to-r from-sky-600 to-indigo-600 px-4 py-2.5 text-sm leading-relaxed text-white shadow-sm">
+                <div className="max-w-2xl rounded-3xl rounded-tr-md bg-[#3A6B88] px-4 py-2.5 text-sm leading-relaxed text-white shadow-sm">
                   {msg.text}
                 </div>
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200 text-slate-700">
@@ -538,12 +544,12 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
         <button
           type="submit"
           disabled={sending || !input.trim()}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-sky-500 hover:to-indigo-500 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl bg-[#3A6B88] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2C536B] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           <span className="hidden sm:inline">{t.send}</span>
         </button>
       </form>
-    </section>
+    </motion.section>
   );
 }

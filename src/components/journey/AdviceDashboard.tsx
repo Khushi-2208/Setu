@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   AlertCircle,
   Armchair,
@@ -42,28 +43,28 @@ const ACTION_STYLES: Record<
   { bg: string; border: string; badge: string; text: string }
 > = {
   wait: {
-    bg: "bg-gradient-to-r from-amber-50/90 via-orange-50/60 to-amber-50/80",
-    border: "border-amber-200/80",
-    badge: "bg-amber-600 text-white",
-    text: "text-amber-950",
+    bg: "bg-[#F6EFE2]",
+    border: "border-[#E3D3B6]",
+    badge: "bg-[#F6EFE2] text-[#7A5B20] border border-[#E3D3B6]",
+    text: "text-[#22313F]",
   },
   rebook: {
-    bg: "bg-gradient-to-r from-sky-50/90 via-indigo-50/60 to-sky-50/80",
-    border: "border-sky-200/80",
-    badge: "bg-sky-700 text-white",
-    text: "text-sky-950",
+    bg: "bg-[#E7EFF5]",
+    border: "border-[#C8D8E5]",
+    badge: "bg-[#E7EFF5] text-[#335670] border border-[#C8D8E5]",
+    text: "text-[#22313F]",
   },
   cancel: {
-    bg: "bg-gradient-to-r from-rose-50/90 via-pink-50/60 to-rose-50/80",
-    border: "border-rose-200/80",
-    badge: "bg-rose-600 text-white",
-    text: "text-rose-950",
+    bg: "bg-[#F5E8E5]",
+    border: "border-[#E3C6C1]",
+    badge: "bg-[#F5E8E5] text-[#8C3F35] border border-[#E3C6C1]",
+    text: "text-[#22313F]",
   },
   switch: {
-    bg: "bg-gradient-to-r from-teal-50/90 via-emerald-50/60 to-teal-50/80",
-    border: "border-teal-200/80",
-    badge: "bg-teal-700 text-white",
-    text: "text-teal-950",
+    bg: "bg-[#E7EFF5]",
+    border: "border-[#C8D8E5]",
+    badge: "bg-[#E7EFF5] text-[#335670] border border-[#C8D8E5]",
+    text: "text-[#22313F]",
   },
 };
 
@@ -104,6 +105,7 @@ export function AdviceDashboard({
 }: AdviceDashboardProps) {
   const [lang] = useLanguage();
   const t = TRANSLATIONS[lang].advice;
+  const reduceMotion = useReducedMotion();
 
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   const journeyId = advice?.journey.id ?? "none";
@@ -137,7 +139,7 @@ export function AdviceDashboard({
 
   if (loading && !advice) {
     return (
-      <section className="w-full rounded-3xl border border-sky-100 bg-white/90 p-6 shadow-[0_8px_30px_rgb(15,23,42,0.04)]">
+      <section className="w-full rounded-3xl border border-[#D9E1E8] bg-white p-6 shadow-sm">
         <div className="flex items-center gap-3 text-sm font-medium text-slate-600">
           <RefreshCw className="h-4 w-4 animate-spin text-sky-600" aria-hidden="true" />
           <span>{t.loading}</span>
@@ -174,9 +176,16 @@ export function AdviceDashboard({
   );
 
   return (
-    <section aria-labelledby="advice-dashboard-heading" className="setu-fade-up w-full space-y-5">
+    <motion.section
+      aria-labelledby="advice-dashboard-heading"
+      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+      className="w-full space-y-5"
+    >
       {/* Header bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-sky-100/90 bg-white/90 px-5 py-4 shadow-[0_8px_30px_rgb(15,23,42,0.04)] backdrop-blur-sm sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-[#D9E1E8] bg-white px-5 py-4 shadow-sm sm:px-6">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 id="advice-dashboard-heading" className="text-lg font-bold text-slate-900">
@@ -557,6 +566,6 @@ export function AdviceDashboard({
           </div>
         </div>
       </article>
-    </section>
+    </motion.section>
   );
 }

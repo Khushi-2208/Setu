@@ -33,10 +33,10 @@ interface FamilyShareViewProps {
 }
 
 const ACTION_BADGE: Record<RecommendationAction, string> = {
-  wait: "bg-amber-600 text-white",
-  rebook: "bg-sky-700 text-white",
-  cancel: "bg-rose-600 text-white",
-  switch: "bg-teal-700 text-white",
+  wait: "bg-[#F6EFE2] text-[#7A5B20] border border-[#E3D3B6]",
+  rebook: "bg-[#E7EFF5] text-[#335670] border border-[#C8D8E5]",
+  cancel: "bg-[#F5E8E5] text-[#8C3F35] border border-[#E3C6C1]",
+  switch: "bg-[#E7EFF5] text-[#335670] border border-[#C8D8E5]",
 };
 
 function isExplicitlyInvalidToken(token: string): boolean {
@@ -152,7 +152,7 @@ export function FamilyShareView({ token }: FamilyShareViewProps) {
     return (
       <>
         <SoftMotionStyles />
-        <div className="setu-fade-up mx-auto max-w-xl rounded-3xl border border-rose-200/80 bg-white/95 p-6 text-center shadow-[0_10px_35px_rgb(15,23,42,0.05)] sm:p-8">
+        <div className="setu-fade-up mx-auto max-w-xl rounded-3xl border border-[#E3C6C1] bg-white p-6 text-center shadow-sm sm:p-8">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600">
             <AlertTriangle className="h-6 w-6" aria-hidden="true" />
           </div>
@@ -179,9 +179,9 @@ export function FamilyShareView({ token }: FamilyShareViewProps) {
   return (
     <>
       <SoftMotionStyles />
-      <div className="setu-fade-up mx-auto max-w-4xl space-y-5">
+      <div className="setu-fade-up mx-auto max-w-4xl space-y-5 bg-[#F3F6F8] p-1 text-[#22313F] sm:p-4">
         {/* Header Card with Family Live Share Illustration */}
-        <section className="rounded-3xl border border-sky-100/90 bg-gradient-to-br from-white via-sky-50/40 to-indigo-50/30 p-5 shadow-[0_10px_35px_rgb(15,23,42,0.04)] sm:p-6">
+        <section className="rounded-3xl border border-[#D9E1E8] bg-gradient-to-br from-white via-[#F7FAFC] to-[#EDF3F6] p-5 shadow-sm sm:p-6">
           <div className="grid items-center gap-5 md:grid-cols-12">
             <div className="md:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
