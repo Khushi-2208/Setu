@@ -266,14 +266,14 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       toggleLabel: "Language selector",
     },
     hero: {
-      badge: "Winter Fog Travel Assistant",
-      title: "Fog season travel, made predictable",
+      badge: "Winter Fog Travel Portal",
+      title: "Travel informed. Stay prepared.",
       description:
-        "Your AI copilot for late trains, flight cancellations, and fog-safe routes in North India.",
-      imageAlt: "Illustration of a calm winter fog railway station and journey copilot",
+        "Verified delay guidance, live fog visibility outlooks, official IRCTC & DGCA refund deadlines, and safer alternate routes across North India.",
+      imageAlt: "Current North India fog corridor status summary",
       previewShare: "Preview Family Share",
       demoNotice:
-        "Showing a simulated sample journey so you can explore right away. Submit your own journey below to check live or updated status.",
+        "Displaying a clearly labelled sample journey so you can explore the portal. Submit your own train, flight, or bus below for updated status.",
     },
     form: {
       title: "Track Your Journey",

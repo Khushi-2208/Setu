@@ -55,16 +55,16 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   return (
     <div className="mx-auto max-w-md py-6">
-      <div className="rounded-3xl border border-sky-100 bg-white/95 p-8 shadow-sm">
+      <div className="rounded-lg border border-slate-300/80 bg-white p-7">
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-100 to-indigo-100 text-sky-700 ring-1 ring-sky-200">
-            <CloudFog className="h-6 w-6" />
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-navy text-white">
+            <CloudFog className="h-5 w-5" />
           </span>
           <div>
-            <h1 className="text-xl font-bold text-slate-900">
+            <h1 className="font-display text-lg font-bold text-navy">
               {isSignup ? "Create your Setu account" : "Sign in to Setu"}
             </h1>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-600">
               Save journeys, get fog alerts, and share live links with family.
             </p>
           </div>
@@ -72,30 +72,30 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {isSignup && (
-            <label className="block space-y-1 text-xs font-semibold text-slate-700">
+            <label className="block space-y-1 text-xs font-semibold uppercase tracking-wide text-slate-600">
               Full name
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Aarav Sharma"
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:border-sky-500 focus:outline-none"
+                className="h-11 w-full rounded-md border border-slate-300 px-3.5 text-sm font-normal text-navy focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20"
                 required
               />
             </label>
           )}
-          <label className="block space-y-1 text-xs font-semibold text-slate-700">
+          <label className="block space-y-1 text-xs font-semibold uppercase tracking-wide text-slate-600">
             Email address
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:border-sky-500 focus:outline-none"
+              className="h-11 w-full rounded-md border border-slate-300 px-3.5 text-sm font-normal text-navy focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20"
               required
             />
           </label>
-          <label className="block space-y-1 text-xs font-semibold text-slate-700">
+          <label className="block space-y-1 text-xs font-semibold uppercase tracking-wide text-slate-600">
             Password
             <input
               type="password"
@@ -103,18 +103,18 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
               onChange={(e) => setPassword(e.target.value)}
               placeholder={isSignup ? "Minimum 8 characters" : "Enter your password"}
               minLength={isSignup ? 8 : 6}
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:border-sky-500 focus:outline-none"
+              className="h-11 w-full rounded-md border border-slate-300 px-3.5 text-sm font-normal text-navy focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20"
               required
             />
           </label>
 
           {error && (
-            <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-700">
+            <div className="rounded-md border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs text-red-800">
               {error}
             </div>
           )}
           {success && (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-800">
+            <div className="rounded-md border border-teal/30 bg-teal-light px-3.5 py-2.5 text-xs text-teal-dark">
               {success}
             </div>
           )}
@@ -122,14 +122,14 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-sky-700 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-800 disabled:opacity-60"
+            className="h-11 w-full rounded-md bg-navy text-sm font-semibold text-white transition-colors hover:bg-navy-light disabled:opacity-60"
           >
             {loading ? "Please wait..." : isSignup ? "Sign up" : "Sign in"}
           </button>
         </form>
 
-        <div className="mt-5 flex items-center gap-2 rounded-2xl bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
+        <div className="mt-5 flex items-center gap-2 rounded-md border border-slate-200 bg-paper/70 px-3.5 py-2.5 text-xs text-slate-600">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-teal" />
           <span>
             Powered by <strong>AWS Cognito</strong> when configured; automatically falls back to local demo session if Cognito env vars are unset.
           </span>
@@ -139,14 +139,14 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           {isSignup ? (
             <>
               Already have an account?{" "}
-              <Link href="/login" className="font-semibold text-sky-700 hover:underline">
+              <Link href="/login" className="font-semibold text-teal hover:underline">
                 Sign in
               </Link>
             </>
           ) : (
             <>
               New to Setu?{" "}
-              <Link href="/signup" className="font-semibold text-sky-700 hover:underline">
+              <Link href="/signup" className="font-semibold text-teal hover:underline">
                 Create an account
               </Link>
             </>

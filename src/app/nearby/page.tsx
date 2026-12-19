@@ -74,12 +74,12 @@ export default function NearbyPage() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl border border-sky-100 bg-white/95 p-6 shadow-sm">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+      <div className="rounded-lg border border-slate-300/80 bg-white p-6">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-navy">
           Restrooms &amp; Nearby Services
         </h1>
-        <div className="mt-3 flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
-          <Info className="mt-0.5 h-4 w-4 shrink-0" />
+        <div className="mt-3 flex items-start gap-2 rounded-md border border-ochre-border bg-ochre-soft px-4 py-2.5 text-sm text-[#5C3F0E]">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-ochre" />
           <span>{notice}</span>
         </div>
 
@@ -88,13 +88,13 @@ export default function NearbyPage() {
             value={place}
             onChange={(e) => setPlace(e.target.value)}
             placeholder="Station, airport, or landmark"
-            className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none"
+            className="h-11 flex-1 rounded-md border border-slate-300 bg-white px-3 text-sm text-navy focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20"
             required
           />
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-700 px-5 py-2 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-60"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-teal px-5 text-sm font-semibold text-white transition-colors hover:bg-teal-dark disabled:opacity-60"
           >
             <Search className="h-4 w-4" />
             {loading ? "Searching..." : "Search"}
@@ -103,9 +103,9 @@ export default function NearbyPage() {
             type="button"
             onClick={handleUseMyLocation}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-4 text-sm font-semibold text-navy hover:border-navy hover:bg-paper"
           >
-            <Compass className="h-4 w-4" /> Use my location
+            <Compass className="h-4 w-4 text-teal" /> Use my location
           </button>
         </form>
 
@@ -115,10 +115,10 @@ export default function NearbyPage() {
               key={c.id}
               type="button"
               onClick={() => setType(c.id)}
-              className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
+              className={`rounded-md border px-3 py-1 text-xs font-semibold transition-colors ${
                 type === c.id
-                  ? "bg-slate-900 text-white"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  ? "border-navy bg-navy text-white"
+                  : "border-slate-300 bg-paper text-slate-700 hover:border-navy hover:bg-white"
               }`}
             >
               {c.label}
@@ -127,7 +127,7 @@ export default function NearbyPage() {
         </div>
 
         {error && (
-          <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="mt-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
             {error}
           </div>
         )}
@@ -138,23 +138,23 @@ export default function NearbyPage() {
           {places.map((p, idx) => (
             <div
               key={`${p.name}-${idx}`}
-              className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+              className="rounded-lg border border-slate-300/80 bg-white p-4"
             >
               <div className="flex items-start justify-between gap-2">
-                <h2 className="font-semibold text-slate-900">{p.name}</h2>
-                <span className="rounded-full bg-sky-50 px-2 py-0.5 text-[11px] font-semibold capitalize text-sky-800">
+                <h2 className="font-display font-semibold text-navy">{p.name}</h2>
+                <span className="rounded border border-teal/30 bg-teal-light px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-teal-dark">
                   {p.category.replace("_", " ")}
                 </span>
               </div>
               <div className="mt-2 flex items-center gap-1 text-xs text-slate-600">
-                <MapPin className="h-3.5 w-3.5 text-sky-600" />
+                <MapPin className="h-3.5 w-3.5 text-teal" />
                 <span>{p.distance_m} m away</span>
               </div>
               <a
                 href={`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=17/${p.lat}/${p.lon}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-block text-xs font-semibold text-sky-700 hover:underline"
+                className="mt-3 inline-block text-xs font-semibold text-teal hover:underline"
               >
                 Open in OpenStreetMap →
               </a>

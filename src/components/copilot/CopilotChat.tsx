@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { motion } from "framer-motion";
 import {
-  Bot,
   CheckCircle2,
   Clock,
   CloudFog,
   ExternalLink,
   FileText,
+  Headset,
   Send,
-  Sparkles,
   User,
 } from "lucide-react";
 import type { RecommendationAction, RuleCitation } from "@/types/setu";
@@ -34,10 +34,10 @@ interface ChatMessage {
 }
 
 const ACTION_BADGE_CLASS: Record<RecommendationAction, string> = {
-  wait: "bg-amber-600 text-white",
-  rebook: "bg-sky-700 text-white",
-  cancel: "bg-rose-600 text-white",
-  switch: "bg-teal-700 text-white",
+  wait: "bg-ochre text-navy",
+  rebook: "bg-navy text-white",
+  cancel: "bg-red-700 text-white",
+  switch: "bg-teal text-white",
 };
 
 function parseStructuredSectionsFromText(text: string): Partial<StructuredChatPayload> {
@@ -288,27 +288,30 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
   return (
     <section
       aria-labelledby="copilot-chat-heading"
-      className="setu-fade-up relative flex w-full flex-col overflow-hidden rounded-3xl border border-sky-100/90 bg-white/95 shadow-[0_12px_40px_rgb(15,23,42,0.05)] backdrop-blur-sm"
+      className="flex w-full flex-col overflow-hidden rounded-lg border border-slate-300/80 bg-white"
     >
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-100/80 bg-gradient-to-r from-sky-50/80 via-white to-indigo-50/60 px-5 py-4 sm:px-6">
+      {/* Helpdesk Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-navy px-5 py-3.5 text-white sm:px-6">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-100 to-indigo-100 text-sky-700 ring-1 ring-sky-200/80">
-            <Bot className="h-5 w-5" aria-hidden="true" />
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-white/10 text-white ring-1 ring-white/20">
+            <Headset className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
-            <h2 id="copilot-chat-heading" className="text-base font-bold text-slate-900 sm:text-lg">
+            <h2
+              id="copilot-chat-heading"
+              className="font-display text-sm font-bold tracking-tight sm:text-base"
+            >
               {t.title}
             </h2>
-            <p className="text-xs text-slate-600 sm:text-sm">{t.subtitle}</p>
+            <p className="text-xs text-slate-300">{t.subtitle}</p>
           </div>
         </div>
 
         <span
-          className={`rounded-full px-3 py-1 text-xs font-medium ring-1 ${
+          className={`rounded border px-2.5 py-1 text-[11px] font-semibold ${
             activeJourney
-              ? "bg-sky-50 text-sky-800 ring-sky-200/80"
-              : "bg-slate-100 text-slate-600 ring-slate-200/80"
+              ? "border-[#8FD0CC]/40 bg-teal/30 text-[#D8F2F0]"
+              : "border-white/20 bg-white/10 text-slate-200"
           }`}
         >
           {activeJourney
@@ -317,20 +320,19 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
         </span>
       </div>
 
-      {/* Starter prompts */}
-      <div className="border-b border-slate-100 bg-slate-50/60 px-5 py-3.5 sm:px-6">
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-          <Sparkles className="h-3.5 w-3.5 text-sky-600" aria-hidden="true" />
-          <span>{t.startersLabel}</span>
-        </div>
-        <div className="mt-2 flex flex-wrap gap-2">
+      {/* Common Inquiries */}
+      <div className="border-b border-slate-200 bg-paper/70 px-5 py-3 sm:px-6">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            {t.startersLabel}
+          </span>
           {t.starters.map((prompt) => (
             <button
               key={prompt}
               type="button"
               disabled={sending}
               onClick={() => sendMessage(prompt)}
-              className="rounded-full border border-sky-200/80 bg-white px-3.5 py-1.5 text-left text-xs font-medium text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-900 active:scale-95 disabled:opacity-50"
+              className="rounded-md border border-slate-300 bg-white px-3 py-1 text-left text-xs font-medium text-navy transition-colors hover:border-teal hover:bg-teal-light/50 disabled:opacity-50"
             >
               {prompt}
             </button>
@@ -338,32 +340,43 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
         </div>
       </div>
 
-      {/* Message thread */}
+      {/* Transcript */}
       <div
         ref={scrollContainerRef}
-        className="max-h-[520px] min-h-[280px] space-y-4 overflow-y-auto px-5 py-5 sm:px-6"
+        className="max-h-[480px] min-h-[240px] space-y-4 overflow-y-auto px-5 py-5 sm:px-6"
       >
         {/* Welcome message */}
-        <div className="setu-pop-in flex items-start gap-3">
-          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sky-700">
-            <Bot className="h-4 w-4" aria-hidden="true" />
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+          className="flex items-start gap-3"
+        >
+          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-paper text-navy">
+            <Headset className="h-4 w-4" aria-hidden="true" />
           </span>
-          <div className="max-w-3xl rounded-3xl rounded-tl-md border border-sky-100 bg-sky-50/50 px-4 py-3 text-sm leading-relaxed text-slate-800">
+          <div className="max-w-3xl rounded-md border border-slate-200 bg-paper/60 px-4 py-3 text-sm leading-relaxed text-slate-800">
             {t.welcomeMessage}
           </div>
-        </div>
+        </motion.div>
 
         {messages.map((msg) => {
           if (msg.role === "user") {
             return (
-              <div key={msg.id} className="setu-pop-in flex items-start justify-end gap-3">
-                <div className="max-w-2xl rounded-3xl rounded-tr-md bg-gradient-to-r from-sky-600 to-indigo-600 px-4 py-2.5 text-sm leading-relaxed text-white shadow-sm">
+              <motion.div
+                key={msg.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.22 }}
+                className="flex items-start justify-end gap-3"
+              >
+                <div className="max-w-2xl rounded-md bg-navy px-4 py-2.5 text-sm leading-relaxed text-white">
                   {msg.text}
                 </div>
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200 text-slate-700">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-slate-200 text-navy">
                   <User className="h-4 w-4" aria-hidden="true" />
                 </span>
-              </div>
+              </motion.div>
             );
           }
 
@@ -378,31 +391,36 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
           );
 
           return (
-            <div key={msg.id} className="setu-pop-in flex items-start gap-3">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sky-700">
-                <Bot className="h-4 w-4" aria-hidden="true" />
+            <motion.div
+              key={msg.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25 }}
+              className="flex items-start gap-3"
+            >
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-paper text-navy">
+                <Headset className="h-4 w-4" aria-hidden="true" />
               </span>
 
-              <div className="flex-1 space-y-3 rounded-3xl rounded-tl-md border border-slate-200/80 bg-slate-50/70 p-4 text-sm text-slate-800 sm:p-5">
+              <div className="flex-1 space-y-3 rounded-md border border-slate-200 bg-paper/40 p-4 text-sm text-slate-800 sm:p-5">
                 {s?.isSimulated && (
-                  <span className="inline-block rounded-full bg-amber-100 px-3 py-0.5 text-[11px] font-semibold text-amber-900">
+                  <span className="inline-block rounded border border-ochre-border bg-ochre-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#7A5416]">
                     {t.simulatedReplyNotice}
                   </span>
                 )}
 
                 {msg.text && <p className="leading-relaxed text-slate-800">{msg.text}</p>}
 
-                {/* Structured cards inside chat — spacious full-width layout */}
                 {hasStructured && s && (
                   <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                     {s.action && (
-                      <div className="rounded-2xl border border-slate-200/80 bg-white p-3.5 md:col-span-2 lg:col-span-3">
+                      <div className="rounded-md border border-slate-200 bg-white p-3 md:col-span-2 lg:col-span-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                             {t.structuredLabels.action}
                           </span>
                           <span
-                            className={`rounded-xl px-3 py-1 text-xs font-extrabold ${
+                            className={`rounded px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider ${
                               ACTION_BADGE_CLASS[s.action]
                             }`}
                           >
@@ -413,8 +431,8 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
                     )}
 
                     {s.situation && (
-                      <div className="rounded-2xl border border-slate-200/80 bg-white p-3.5">
-                        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                      <div className="rounded-md border border-slate-200 bg-white p-3">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                           {t.structuredLabels.situation}
                         </p>
                         <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
@@ -424,12 +442,12 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
                     )}
 
                     {(s.fogOutlook || typeof s.fogRiskScore === "number") && (
-                      <div className="rounded-2xl border border-slate-200/80 bg-white p-3.5">
-                        <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                          <CloudFog className="h-3.5 w-3.5 text-sky-600" aria-hidden="true" />
-                          {t.structuredLabels.fogOutlook}
+                      <div className="rounded-md border border-slate-200 bg-white p-3">
+                        <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                          <CloudFog className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                          <span>{t.structuredLabels.fogOutlook}</span>
                           {typeof s.fogRiskScore === "number" && (
-                            <span className="ml-auto font-bold text-slate-900">
+                            <span className="ml-auto font-bold text-navy">
                               {Math.round(s.fogRiskScore * 100)}%
                             </span>
                           )}
@@ -443,24 +461,24 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
                     )}
 
                     {s.deadline && (
-                      <div className="rounded-2xl border border-amber-200/80 bg-amber-50/90 p-3.5">
-                        <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-amber-900">
+                      <div className="rounded-md border border-ochre-border bg-ochre-soft p-3">
+                        <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#6B4A12]">
                           <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                          {t.structuredLabels.deadline}
+                          <span>{t.structuredLabels.deadline}</span>
                         </p>
-                        <p className="mt-1.5 text-xs font-semibold leading-relaxed text-amber-950">
+                        <p className="mt-1.5 text-xs font-semibold leading-relaxed text-[#4F360B]">
                           {s.deadline}
                         </p>
                       </div>
                     )}
 
                     {s.checklist && s.checklist.length > 0 && (
-                      <div className="rounded-2xl border border-slate-200/80 bg-white p-3.5 md:col-span-2 lg:col-span-3">
-                        <p className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
-                          {t.structuredLabels.checklist}
+                      <div className="rounded-md border border-slate-200 bg-white p-3 md:col-span-2 lg:col-span-3">
+                        <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                          <CheckCircle2 className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                          <span>{t.structuredLabels.checklist}</span>
                         </p>
-                        <ul className="mt-2 grid gap-1.5 pl-4 text-xs leading-relaxed text-slate-700 sm:grid-cols-2 list-disc">
+                        <ul className="mt-2 grid list-disc gap-1.5 pl-4 text-xs leading-relaxed text-slate-700 sm:grid-cols-2">
                           {s.checklist.map((item, idx) => (
                             <li key={idx}>{item}</li>
                           ))}
@@ -470,13 +488,12 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
                   </div>
                 )}
 
-                {/* Citations */}
                 {s && s.citations.length > 0 && (
-                  <div className="rounded-2xl border border-sky-100 bg-white p-3.5">
+                  <div className="rounded-md border border-slate-200 bg-white p-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                        <FileText className="h-3.5 w-3.5 text-sky-600" aria-hidden="true" />
-                        {t.structuredLabels.citations}
+                      <span className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                        <FileText className="h-3.5 w-3.5 text-navy" aria-hidden="true" />
+                        <span>{t.structuredLabels.citations}</span>
                       </span>
                       {s.lastVerified && (
                         <span className="text-[11px] text-slate-500">{s.lastVerified}</span>
@@ -486,15 +503,15 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
                       {s.citations.map((c, idx) => (
                         <li
                           key={idx}
-                          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/70 bg-slate-50/70 px-3 py-2"
+                          className="flex flex-wrap items-center justify-between gap-2 rounded border border-slate-200 bg-paper/50 px-3 py-2"
                         >
-                          <span className="font-medium text-slate-800">{c.source_name}</span>
+                          <span className="font-medium text-navy">{c.source_name}</span>
                           {c.url && (
                             <a
                               href={c.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 font-semibold text-sky-700 hover:underline"
+                              className="inline-flex items-center gap-1 font-semibold text-teal hover:underline"
                             >
                               <span>Official</span>
                               <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -506,22 +523,22 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
                   </div>
                 )}
               </div>
-            </div>
+            </motion.div>
           );
         })}
 
         {sending && (
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <Bot className="h-4 w-4 animate-bounce text-sky-600" aria-hidden="true" />
+            <Headset className="h-4 w-4 animate-pulse text-teal" aria-hidden="true" />
             <span>{t.sending}</span>
           </div>
         )}
       </div>
 
-      {/* Input form */}
+      {/* Input Bar */}
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-2.5 border-t border-slate-200/80 bg-white/90 p-4 sm:px-6"
+        className="flex items-center gap-2.5 border-t border-slate-200 bg-paper/50 p-4 sm:px-6"
       >
         <label htmlFor="copilot-chat-input" className="sr-only">
           {t.placeholder}
@@ -533,16 +550,18 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
           onChange={(e) => setInput(e.target.value)}
           placeholder={t.placeholder}
           disabled={sending}
-          className="min-h-[44px] flex-1 rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-sky-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 disabled:opacity-60"
+          className="h-11 flex-1 rounded-md border border-slate-300 bg-white px-4 text-sm text-navy placeholder:text-slate-400 transition-colors focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20 disabled:opacity-60"
         />
-        <button
+        <motion.button
           type="submit"
           disabled={sending || !input.trim()}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-sky-500 hover:to-indigo-500 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:opacity-50"
+          whileHover={{ scale: 1.01 }}
+          whileTap={{ scale: 0.985 }}
+          className="inline-flex h-11 items-center gap-1.5 rounded-md bg-navy px-5 text-sm font-semibold text-white transition-colors hover:bg-navy-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           <span className="hidden sm:inline">{t.send}</span>
-        </button>
+        </motion.button>
       </form>
     </section>
   );

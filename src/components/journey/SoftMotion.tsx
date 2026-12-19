@@ -2,61 +2,155 @@
 
 import { useState, type ReactNode } from "react";
 import Image from "next/image";
+import { MotionConfig, motion } from "framer-motion";
 
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
+/**
+ * Wraps the app in Framer Motion's reduced-motion policy.
+ */
+export function MotionProvider({ children }: { children: ReactNode }) {
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+}
+
+/**
+ * Kept as a no-op for backwards compatibility with existing imports.
+ */
 export function SoftMotionStyles() {
+  return null;
+}
+
+interface FadeInProps {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+  y?: number;
+}
+
+export function FadeIn({ children, className = "", delay = 0, y = 12 }: FadeInProps) {
   return (
-    <style>{`
-      @keyframes setuFadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(10px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
+    <motion.div
+      initial={{ opacity: 0, y }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.42, delay, ease: EASE_OUT }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
-      @keyframes setuPopIn {
-        from {
-          opacity: 0;
-          transform: translateY(6px) scale(0.985);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-      }
+interface SectionEntranceProps {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}
 
-      @keyframes setuMistDrift {
-        0%, 100% {
-          transform: translate(0px, 0px) scale(1);
-        }
-        50% {
-          transform: translate(10px, -6px) scale(1.04);
-        }
-      }
+export function SectionEntrance({ children, className = "", delay = 0 }: SectionEntranceProps) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.4, delay, ease: EASE_OUT }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
-      .setu-fade-up {
-        animation: setuFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-      }
+interface StaggerGroupProps {
+  children: ReactNode;
+  className?: string;
+}
 
-      .setu-pop-in {
-        animation: setuPopIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-      }
+export function StaggerGroup({ children, className = "" }: StaggerGroupProps) {
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: "some" }}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: 0.06,
+          },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
-      .setu-mist-drift {
-        animation: setuMistDrift 11s ease-in-out infinite;
-      }
+export function StaggerItem({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 10 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE_OUT } },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
-      @media (prefers-reduced-motion: reduce) {
-        .setu-fade-up,
-        .setu-pop-in,
-        .setu-mist-drift {
-          animation: none !important;
-        }
-      }
-    `}</style>
+interface HoverLiftProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export function HoverLift({ children, className = "" }: HoverLiftProps) {
+  return (
+    <motion.div
+      whileHover={{ y: -3 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+interface AnimatedProgressBarProps {
+  percent: number;
+  barClassName: string;
+  label: string;
+}
+
+export function AnimatedProgressBar({
+  percent,
+  barClassName,
+  label,
+}: AnimatedProgressBarProps) {
+  const clamped = Math.max(0, Math.min(100, percent));
+  return (
+    <div
+      role="progressbar"
+      aria-valuenow={clamped}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={label}
+      className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200/80"
+    >
+      <motion.div
+        initial={{ width: 0 }}
+        animate={{ width: `${clamped}%` }}
+        transition={{ duration: 0.75, ease: EASE_OUT }}
+        className={`h-full rounded-full ${barClassName}`}
+      />
+    </div>
   );
 }
 
@@ -88,7 +182,7 @@ export function SafeIllustration({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-2 rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50 via-white to-indigo-50/70 p-4 text-center text-sky-800/80 ${className}`}
+        className={`flex flex-col items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-4 text-center text-navy ${className}`}
       >
         {fallbackIcon}
         <span className="max-w-[220px] text-xs font-medium leading-snug text-slate-600">{alt}</span>

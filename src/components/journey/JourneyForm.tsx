@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Bus, CalendarClock, MapPin, Plane, Sparkles, TrainFront } from "lucide-react";
+import { motion } from "framer-motion";
+import { Bus, CalendarClock, MapPin, Plane, RotateCcw, Search, TrainFront } from "lucide-react";
 import type { TransportMode } from "@/types/setu";
 import { TRANSLATIONS, useLanguage } from "./i18n";
 import { createDemoJourney, type JourneyWithShare } from "./types";
@@ -130,62 +131,72 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
   return (
     <section
       aria-labelledby="journey-form-heading"
-      className="setu-fade-up w-full rounded-3xl border border-sky-100/90 bg-white/90 p-5 shadow-[0_10px_35px_rgb(15,23,42,0.04)] backdrop-blur-sm transition-shadow duration-300 hover:shadow-[0_14px_40px_rgb(14,116,144,0.07)] sm:p-6"
+      className="w-full overflow-hidden rounded-lg border-2 border-navy/15 bg-white shadow-sm"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 id="journey-form-heading" className="text-lg font-bold text-slate-900">
-            {t.title}
-          </h2>
-          <p className="mt-0.5 text-sm leading-relaxed text-slate-600">{t.subtitle}</p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Transport Mode Selector */}
-          <div
-            role="radiogroup"
-            aria-label={t.modeLabel}
-            className="inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-slate-100/80 p-1"
-          >
-            {modes.map((m) => {
-              const Icon = m.icon;
-              const selected = mode === m.id;
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  onClick={() => setMode(m.id)}
-                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 sm:text-sm ${
-                    selected
-                      ? "bg-white text-sky-800 shadow-sm ring-1 ring-sky-200/80"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{m.label}</span>
-                </button>
-              );
-            })}
+      {/* Top accent strip & header */}
+      <div className="border-b border-slate-200 bg-paper/70 px-5 py-4 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2
+              id="journey-form-heading"
+              className="font-display text-lg font-bold tracking-tight text-navy sm:text-xl"
+            >
+              {t.title}
+            </h2>
+            <p className="mt-0.5 text-sm text-slate-600">{t.subtitle}</p>
           </div>
 
-          <button
-            type="button"
-            onClick={handleLoadSample}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-sky-200/80 bg-sky-50/80 px-3.5 py-1.5 text-xs font-semibold text-sky-800 transition-all duration-200 hover:-translate-y-0.5 hover:bg-sky-100 active:scale-95"
-          >
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            {t.loadSample}
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {/* Transport Mode Selector */}
+            <div
+              role="radiogroup"
+              aria-label={t.modeLabel}
+              className="inline-flex items-center rounded-md border border-slate-300 bg-white p-0.5"
+            >
+              {modes.map((m) => {
+                const Icon = m.icon;
+                const selected = mode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setMode(m.id)}
+                    className={`relative inline-flex h-9 items-center gap-1.5 rounded px-3.5 text-xs font-semibold transition-colors sm:text-sm ${
+                      selected
+                        ? "bg-navy text-white"
+                        : "text-slate-600 hover:bg-paper hover:text-navy"
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{m.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleLoadSample}
+              className="inline-flex h-10 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-teal hover:text-teal-dark"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t.loadSample}</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-12">
+      {/* Form body */}
+      <form onSubmit={handleSubmit} className="space-y-4 p-5 sm:p-6" noValidate>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
           {/* Journey Number */}
           <div className="lg:col-span-3">
-            <label htmlFor="journey-number" className="block text-xs font-semibold text-slate-700">
+            <label
+              htmlFor="journey-number"
+              className="block text-xs font-semibold uppercase tracking-wide text-slate-600"
+            >
               {t.numberLabel}
             </label>
             <input
@@ -195,7 +206,7 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
               onChange={(e) => setNumber(e.target.value)}
               placeholder={t.numberPlaceholders[mode]}
               required
-              className="mt-1.5 w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-sky-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+              className="mt-1.5 h-11 w-full rounded-md border border-slate-300 bg-white px-3.5 text-sm text-navy placeholder:text-slate-400 transition-colors focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20"
             />
           </div>
 
@@ -203,10 +214,10 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
           <div className="lg:col-span-2">
             <label
               htmlFor="journey-from"
-              className="flex items-center gap-1 text-xs font-semibold text-slate-700"
+              className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-slate-600"
             >
               <MapPin className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-              {t.fromLabel}
+              <span>{t.fromLabel}</span>
             </label>
             <input
               id="journey-from"
@@ -215,7 +226,7 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
               onChange={(e) => setFrom(e.target.value)}
               placeholder={t.fromPlaceholder}
               required
-              className="mt-1.5 w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-sky-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+              className="mt-1.5 h-11 w-full rounded-md border border-slate-300 bg-white px-3.5 text-sm text-navy placeholder:text-slate-400 transition-colors focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20"
             />
           </div>
 
@@ -223,10 +234,10 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
           <div className="lg:col-span-2">
             <label
               htmlFor="journey-to"
-              className="flex items-center gap-1 text-xs font-semibold text-slate-700"
+              className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-slate-600"
             >
-              <MapPin className="h-3.5 w-3.5 text-sky-500" aria-hidden="true" />
-              {t.toLabel}
+              <MapPin className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+              <span>{t.toLabel}</span>
             </label>
             <input
               id="journey-to"
@@ -235,7 +246,7 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
               onChange={(e) => setTo(e.target.value)}
               placeholder={t.toPlaceholder}
               required
-              className="mt-1.5 w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-sky-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+              className="mt-1.5 h-11 w-full rounded-md border border-slate-300 bg-white px-3.5 text-sm text-navy placeholder:text-slate-400 transition-colors focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20"
             />
           </div>
 
@@ -243,10 +254,10 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
           <div className="lg:col-span-3">
             <label
               htmlFor="journey-depart"
-              className="flex items-center gap-1 text-xs font-semibold text-slate-700"
+              className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-slate-600"
             >
               <CalendarClock className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-              {t.departLabel}
+              <span>{t.departLabel}</span>
             </label>
             <input
               id="journey-depart"
@@ -254,33 +265,36 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
               value={departTime}
               onChange={(e) => setDepartTime(e.target.value)}
               required
-              className="mt-1.5 w-full rounded-2xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-sky-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+              className="mt-1.5 h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-navy transition-colors focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20"
             />
           </div>
 
           {/* Submit CTA */}
           <div className="flex items-end sm:col-span-2 lg:col-span-2">
-            <button
+            <motion.button
               type="submit"
               disabled={submitting}
-              className="flex min-h-[44px] w-full items-center justify-center rounded-2xl bg-gradient-to-r from-sky-600 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-sky-500 hover:to-indigo-500 hover:shadow-md active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 disabled:cursor-not-allowed disabled:opacity-60"
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.985 }}
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-teal px-4 text-sm font-semibold text-white transition-colors hover:bg-teal-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {submitting ? t.submitting : t.submit}
-            </button>
+              <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">{submitting ? t.submitting : t.submit}</span>
+            </motion.button>
           </div>
         </div>
 
         {error && (
           <div
             role="alert"
-            className="setu-pop-in rounded-2xl border border-rose-200 bg-rose-50/90 px-4 py-2.5 text-xs font-medium text-rose-800"
+            className="rounded-md border border-red-300 bg-red-50 px-4 py-2.5 text-xs font-medium text-red-800"
           >
             {error}
           </div>
         )}
 
         {fallbackUsed && (
-          <div className="setu-pop-in rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-2.5 text-xs text-amber-900">
+          <div className="rounded-md border border-ochre-border bg-ochre-soft px-4 py-2.5 text-xs text-[#6B4A12]">
             {t.simulatedNotice}
           </div>
         )}

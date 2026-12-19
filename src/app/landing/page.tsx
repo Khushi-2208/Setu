@@ -44,36 +44,36 @@ const FEATURES = [
 
 export default function LandingPage() {
   return (
-    <div className="space-y-12 py-4">
-      <section className="overflow-hidden rounded-[2rem] border border-sky-100 bg-gradient-to-br from-slate-900 via-sky-950 to-indigo-950 px-6 py-14 text-white shadow-xl sm:px-12">
+    <div className="space-y-8 py-4">
+      <section className="rounded-lg border border-navy-dark bg-navy px-6 py-12 text-white sm:px-10">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold text-sky-200 ring-1 ring-white/20">
-            <CloudFog className="h-3.5 w-3.5" /> Winter Fog Journey Copilot for India
+          <span className="inline-flex items-center gap-2 rounded border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-200">
+            <CloudFog className="h-3.5 w-3.5 text-[#8FD0CC]" /> Winter Fog Travel Portal for India
           </span>
-          <h1 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-5xl">
+          <h1 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl">
             Delayed in dense fog? Know what to do next — and by when.
           </h1>
-          <p className="mt-4 text-base text-sky-100/90 sm:text-lg">
-            One calm screen combining live fog risk, official refund deadlines, train &amp; flight alternatives, safer routes, nearby restrooms, and a live family share link.
+          <p className="mt-3 text-sm text-slate-300 sm:text-base">
+            One institutional portal combining live fog risk, official refund deadlines, train &amp; flight alternatives, safer routes, nearby restrooms, and a live family share link.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/signup"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-900 shadow-lg transition hover:bg-sky-50"
+              className="inline-flex items-center gap-2 rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-navy transition hover:bg-paper"
             >
               Sign up free <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20"
+              className="inline-flex items-center gap-2 rounded-md border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
             >
               Log in
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-sky-200 underline-offset-4 hover:text-white hover:underline"
+              className="inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium text-[#B8DFDC] underline-offset-4 hover:text-white hover:underline"
             >
-              Open Copilot Dashboard →
+              Open Travel Portal →
             </Link>
           </div>
         </div>
@@ -85,19 +85,19 @@ export default function LandingPage() {
           return (
             <div
               key={f.title}
-              className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm"
+              className="rounded-lg border border-slate-300/80 bg-white p-5"
             >
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-50 text-sky-700 ring-1 ring-sky-100">
-                <Icon className="h-5 w-5" />
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-teal/30 bg-teal-light text-teal-dark">
+                <Icon className="h-4 w-4" />
               </span>
-              <h2 className="mt-4 text-base font-bold text-slate-900">{f.title}</h2>
+              <h2 className="mt-3.5 font-display text-base font-bold text-navy">{f.title}</h2>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{f.desc}</p>
             </div>
           );
         })}
       </section>
 
-      <section className="rounded-3xl border border-amber-200 bg-amber-50/70 px-6 py-5 text-center text-sm text-amber-900">
+      <section className="rounded-lg border border-ochre-border bg-ochre-soft px-6 py-4 text-center text-sm text-[#5C3F0E]">
         <strong>Safety note:</strong> Setu is not an emergency service. For emergencies call{" "}
         <strong>112</strong>; for railway assistance call <strong>139</strong>. Simulated train/flight datasets are always explicitly labelled.
       </section>

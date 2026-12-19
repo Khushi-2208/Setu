@@ -1,0 +1,9 @@
+$kind: http-request
+name: ""
+url: http://localhost:3000/api/routes?from=Patna&to=Gaya&depart_time=2026-12-17T18:00:00
+method: GET
+queryParams:
+  from: Patna
+  to: Gaya
+  depart_time: 2026-12-17T18:00:00
+order: 1000
