@@ -5,7 +5,7 @@
 Setu is an all-in-one Next.js travel companion for railway, flight, and road passengers across India. Whether you're facing monsoon diversions, operational delays, festival-season cancellations, or North India's winter fog (a featured example use case in this build), travellers normally jump between half a dozen apps, outdated blog posts, and guesswork. Setu brings live weather and visibility scoring, train and flight alternatives, safer road corridors, nearby station essentials, official refund rules with citations, and expiring family share links into one clean screen.
 
 - **Repository:** [Khushi-2208/Setu](https://github.com/Khushi-2208/Setu)
-- **Live Deployment:** *Deploy via AWS Amplify using the included [`amplify.yml`](./amplify.yml) — add your public URL here once published.*
+- **Live Deployment:** [Setu](https://setu.amplify.app/)
 
 > **Problem & Solution:** Travel disruptions across India cause multi-hour delays, missed TDR/refund deadlines, uncertain waits at stations, and anxious family calls. Setu combines live weather/risk signals (e.g., winter fog visibility), transport status, alternative options, and retrieved official rule documents so passengers know **what to do next and by when**.
 
@@ -378,4 +378,4 @@ This project is licensed under the **MIT License**.
 
 ---
 
-<p align="center"><strong>Made with love by Cache Me Outside</strong></p>
+<p align="center"><strong>Made with ❤️ by Cache Me Outside</strong></p>
