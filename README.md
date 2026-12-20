@@ -1,13 +1,13 @@
 # Setu
 
-**Calm, clear decisions when winter fog disrupts your journey across India.**
+**Calm, clear decisions when delays, weather, or cancellations disrupt your journey across India.**
 
-Setu is a Next.js travel companion built for North India's winter fog season. When a train is running four hours late or visibility drops along the highway, travellers normally jump between half a dozen apps, outdated blog posts, and guesswork. Setu brings live weather and fog-risk scoring, train and flight alternatives, safer road corridors, nearby station essentials, official refund rules with citations, and expiring family share links into one clean screen.
+Setu is an all-in-one Next.js travel companion for railway, flight, and road passengers across India. Whether you're facing monsoon diversions, operational delays, festival-season cancellations, or North India's winter fog (a featured example use case in this build), travellers normally jump between half a dozen apps, outdated blog posts, and guesswork. Setu brings live weather and visibility scoring, train and flight alternatives, safer road corridors, nearby station essentials, official refund rules with citations, and expiring family share links into one clean screen.
 
 - **Repository:** [Khushi-2208/Setu](https://github.com/Khushi-2208/Setu)
 - **Live Deployment:** *Deploy via AWS Amplify using the included [`amplify.yml`](./amplify.yml) — add your public URL here once published.*
 
-> **Problem & Solution:** North Indian winter fog causes multi-hour train and flight delays, missed TDR/refund deadlines, unsafe night road waits, and anxious family calls. Setu combines live weather, transport status, alternative options, and retrieved official rule documents so passengers know **what to do next and by when**.
+> **Problem & Solution:** Travel disruptions across India cause multi-hour delays, missed TDR/refund deadlines, uncertain waits at stations, and anxious family calls. Setu combines live weather/risk signals (e.g., winter fog visibility), transport status, alternative options, and retrieved official rule documents so passengers know **what to do next and by when**.
 
 ---
 
@@ -51,7 +51,7 @@ Add your captured screenshots or GIFs under `public/images/` and link them below
 - **Dynamic Train & Flight Search:**
   - **Trains:** Live station-to-station intersection powered by **RailRadar** (`/v1/stations/{code}/trains`) with operating-day filtering and 10-minute caching. Always links out to official IRCTC for booking; never asks for IRCTC passwords.
   - **Flights:** Live fares on offer powered by **SerpApi (Google Flights)** (plus optional **Duffel** adapter and clearly labelled `SIMULATED` mock fallback).
-- **Weather & Explainable Fog Risk:** Real-time **Open-Meteo** visibility, temperature, dew point, and wind speed scored from `0` to `1` with plain-language reasons.
+- **Weather & Explainable Disruption Risk (Fog Example):** Real-time **Open-Meteo** visibility, temperature, dew point, and wind speed scored from `0` to `1` with plain-language reasons — demonstrating how Setu handles weather-driven disruptions such as winter fog.
 - **Safer Road Route Planning:** Multi-route ranking via **OSRM** + **TomTom Traffic** + route-sampled fog risk + recent traveller crowd reports (`Cost = Time + Traffic + 60×MaxFog + 15×Reports`).
 - **Nearby Travel Essentials:** Keyless **OpenStreetMap Overpass API** search for restrooms, waiting rooms, pharmacies, restaurants, and taxi stands around any station or GPS position (requested only on click).
 - **AI Travel Rights Assistant (RAG):** Official Indian Railways and DGCA PDFs extracted, chunked, embedded with Gemini, and indexed in **Qdrant (AWS Cloud)**. Deadlines are computed deterministically in TypeScript (`src/server/agent/deadlines.ts`), never guessed by the LLM.

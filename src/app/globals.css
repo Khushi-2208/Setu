@@ -218,14 +218,50 @@ html.light-theme textarea::placeholder {
 
 /* Keep sticky navbar on landing page clearly readable in light mode when at top over dark hero */
 html.light-theme header.landing-nav-top {
-  background: rgba(17, 19, 24, 0.72) !important;
-  backdrop-filter: blur(12px);
+  background: rgba(17, 19, 24, 0.58) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 html.light-theme header.landing-nav-top .text-white,
 html.light-theme header.landing-nav-top a,
 html.light-theme header.landing-nav-top button {
   color: #f8fafc !important;
+}
+
+html.light-theme header.landing-nav-top nav {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+html.light-theme header.landing-nav-top button[title="Switch to dark mode"] {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  color: #f8fafc !important;
+}
+
+html.light-theme header.landing-nav-top button[title="Switch to dark mode"] svg {
+  color: #f8fafc !important;
+}
+
+/* Keep hero overlay balanced in bright mode */
+html.light-theme #home .from-\[\#07111F\] {
+  background-image: linear-gradient(
+    to right,
+    rgba(15, 23, 42, 0.82) 0%,
+    rgba(15, 23, 42, 0.58) 52%,
+    rgba(15, 23, 42, 0.22) 100%
+  ) !important;
+}
+
+/* Clean bright surface for final CTA and footer in light mode */
+html.light-theme .setu-mist-sweep {
+  opacity: 0.45;
+}
+
+html.light-theme footer {
+  background-color: #ffffff !important;
+  border-top: 1px solid #e2e6ec !important;
 }
 
 /* Keep text inside hero left column readable over the dark foggy train photo */

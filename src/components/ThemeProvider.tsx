@@ -16,11 +16,11 @@ const ThemeContext = createContext<{
 const STORAGE_KEY = "setu-theme";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY) as Theme | null;
-    const initial: Theme = saved === "light" || saved === "dark" ? saved : "dark";
+    const initial: Theme = saved === "light" || saved === "dark" ? saved : "light";
     setTheme(initial);
     document.documentElement.dataset.theme = initial;
     document.documentElement.classList.toggle("light-theme", initial === "light");

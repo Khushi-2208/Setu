@@ -43,11 +43,11 @@ const COPY = {
     navAbout: "About",
     signIn: "Sign In",
     openDashboard: "Open Dashboard",
-    heroBadge: "Made for North India's foggy travel season",
-    heroTitleLine1: "Don't let fog decide",
+    heroBadge: "Built for India's travel disruptions — rain, fog & delays",
+    heroTitleLine1: "Don't let delays decide",
     heroTitleLine2: "your journey.",
     heroDesc:
-      "Check train delays, visibility along your route, refund rules, and safer alternatives — all in one calm place.",
+      "Track trains and flights, check weather risks like winter fog, find safer routes, know your refund rules, and share live updates with family.",
     planJourney: "Plan My Journey",
     exploreFeatures: "Explore Features",
     searchTitle: "Where are you travelling today?",
@@ -60,8 +60,8 @@ const COPY = {
     howHeading: "How Setu works",
     previewHeading: "Built for clear decisions at 2 AM on a cold platform.",
     trustHeading: "Straight answers backed by real sources.",
-    ctaHeading: "Your Journey Deserves a Smarter Plan.",
-    ctaText: "Stay informed. Explore alternatives. Travel with confidence.",
+    ctaHeading: "Your journey deserves a clearer plan.",
+    ctaText: "Stay informed through delays, weather shifts, and cancellations. Travel with confidence.",
     ctaBtn: "Start Planning Your Journey",
     emergencyNote:
       "Setu is an informational travel companion, not an emergency response service.",
@@ -73,11 +73,11 @@ const COPY = {
     navAbout: "परिचय",
     signIn: "लॉग इन",
     openDashboard: "डैशबोर्ड खोलें",
-    heroBadge: "भारत के लिए शीतकालीन कोहरा यात्रा इंटेलिजेंस",
-    heroTitleLine1: "कोहरे को अपनी यात्रा",
+    heroBadge: "भारत में यात्रा बाधाओं के लिए — कोहरा, मौसम और देरी",
+    heroTitleLine1: "देरी को अपनी यात्रा",
     heroTitleLine2: "तय न करने दें।",
     heroDesc:
-      "समझदारी भरे फैसलों, सुरक्षित रास्तों और तनाव-मुक्त यात्रा के लिए आपका स्मार्ट ट्रैवल साथी।",
+      "ट्रेन और फ्लाइट की स्थिति, कोहरे जैसे मौसम जोखिम, रिफंड नियम और सुरक्षित विकल्प — सब एक शांत जगह पर।",
     planJourney: "यात्रा प्लान करें",
     exploreFeatures: "विशेषताएं देखें",
     searchTitle: "आज आप कहाँ यात्रा कर रहे हैं?",
@@ -108,8 +108,8 @@ const FEATURES = [
   },
   {
     icon: CloudFog,
-    title: "AI Fog Risk Prediction",
-    desc: "Understand visibility, weather conditions and fog-related risk along your route.",
+    title: "Weather & Disruption Risk",
+    desc: "Understand visibility, weather conditions, and disruption risk (such as winter fog) along your route.",
     accent: "from-sky-500 to-blue-400",
     border: "group-hover:border-sky-400/45",
   },
@@ -123,7 +123,7 @@ const FEATURES = [
   {
     icon: Route,
     title: "Safer Route Planning",
-    desc: "Discover routes ranked using fog conditions, road traffic and available traveller reports.",
+    desc: "Discover road routes ranked by weather, visibility, traffic delays, and available traveller reports.",
     accent: "from-[#F3AD51] to-amber-400",
     border: "group-hover:border-[#F3AD51]/45",
   },
@@ -535,7 +535,7 @@ export function FogLandingPage({ isAuthenticated = false }: { isAuthenticated?: 
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#DCEAF4]/70">
                   <TrainFront className="h-4 w-4 text-[#25AFA5]" />
-                  Live Route Monitor
+                  Live Route Monitor (Fog Example)
                 </span>
                 <span className="rounded-full border border-[#F3AD51]/40 bg-[#F3AD51]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#F3AD51]">
                   Demo Data

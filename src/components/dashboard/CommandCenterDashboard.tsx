@@ -247,7 +247,7 @@ const NAV_ITEMS: Array<{ id: SectionId; label: string; icon: typeof LayoutDashbo
   { id: "trains", label: "Train Search", icon: TrainFront },
   { id: "flights", label: "Flight Search", icon: Plane },
   { id: "routes", label: "Route Planner", icon: Route },
-  { id: "weather", label: "Weather & Fog", icon: CloudFog },
+  { id: "weather", label: "Weather & Risk", icon: CloudFog },
   { id: "nearby", label: "Nearby Facilities", icon: MapPin },
   { id: "assistant", label: "AI Assistant", icon: MessageSquare },
   { id: "rules", label: "Travel Rules", icon: FileText },
@@ -319,7 +319,7 @@ export function CommandCenterDashboard({ user }: { user: DashboardUser }) {
   const [messages, setMessages] = useState<ChatMsg[]>([
     {
       role: "assistant",
-      text: "Namaste! I am your Setu AI travel copilot. Ask me about train delays, TDR deadlines, official refund rules, or safer travel alternatives.",
+      text: "Namaste! I am your Setu travel copilot. Ask me about train or flight delays, weather disruptions (like winter fog), TDR deadlines, official refund rules, or safer alternatives.",
       ts: "Now",
     },
   ]);
@@ -549,7 +549,7 @@ export function CommandCenterDashboard({ user }: { user: DashboardUser }) {
             {!collapsed && (
               <div className="truncate leading-tight">
                 <div className="truncate text-sm font-bold text-white">Setu</div>
-                <div className="text-[10px] uppercase tracking-wider text-[#25AFA5]">Command Centre</div>
+                <div className="text-[10px] uppercase tracking-wider text-[#25AFA5]">Travel Companion</div>
               </div>
             )}
           </Link>
@@ -926,7 +926,7 @@ export function CommandCenterDashboard({ user }: { user: DashboardUser }) {
                     {/* Circular Fog Risk Gauge */}
                     <div className="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0E1C2F]/90 p-5 text-center lg:col-span-3">
                       <div className="mb-2 text-xs font-bold uppercase tracking-wider text-[#DCEAF4]/70">
-                        Fog Risk Score
+                        Weather Risk (Fog)
                       </div>
                       <FogRiskGauge
                         score={typeof liveFog?.score === "number" ? liveFog.score : 0.3}
@@ -1297,7 +1297,7 @@ export function CommandCenterDashboard({ user }: { user: DashboardUser }) {
               {section === "routes" && (
                 <div className="space-y-5">
                   <form onSubmit={fetchRoutes} className="rounded-2xl border border-white/10 bg-[#0E1C2F]/90 p-6">
-                    <h2 className="text-lg font-bold text-white">Fog-Safe Road Route Planner</h2>
+                    <h2 className="text-lg font-bold text-white">Safer Road Route Planner</h2>
                     <div className="mt-4 grid gap-3 sm:grid-cols-3">
                       <input value={routeFrom} onChange={(e) => setRouteFrom(e.target.value)} placeholder="Origin city" className="rounded-xl border border-white/15 bg-[#07111F] px-3 py-2 text-sm text-white" />
                       <input value={routeTo} onChange={(e) => setRouteTo(e.target.value)} placeholder="Destination city" className="rounded-xl border border-white/15 bg-[#07111F] px-3 py-2 text-sm text-white" />
@@ -1616,7 +1616,7 @@ export function CommandCenterDashboard({ user }: { user: DashboardUser }) {
                   {[
                     { key: "telegram" as const, label: "Telegram bot alerts" },
                     { key: "sns" as const, label: "AWS SNS email/SMS alerts" },
-                    { key: "fog" as const, label: "High fog-risk corridor warnings" },
+                    { key: "fog" as const, label: "Weather & fog disruption warnings" },
                   ].map((item) => (
                     <label key={item.key} className="flex items-center justify-between rounded-xl bg-white/[0.04] px-4 py-3 text-sm">
                       <span>{item.label}</span>
