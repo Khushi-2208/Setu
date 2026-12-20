@@ -1,6 +1,5 @@
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import { LandingClient } from "@/components/landing/LandingClient";
+import { FogLandingPage } from "@/components/landing/FogLandingPage";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/server/aws/cognito";
 
 export const dynamic = "force-dynamic";
@@ -10,9 +9,5 @@ export default async function HomePage() {
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   const user = verifySessionToken(token);
 
-  if (user) {
-    redirect("/dashboard");
-  }
-
-  return <LandingClient />;
+  return <FogLandingPage isAuthenticated={Boolean(user)} />;
 }

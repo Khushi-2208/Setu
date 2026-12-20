@@ -3,7 +3,20 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, CheckCircle2, CloudFog, KeyRound, Mail, RefreshCw, ShieldCheck } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  KeyRound,
+  Lock,
+  Mail,
+  RefreshCw,
+  ShieldCheck,
+  User,
+} from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
+import { ThemeToggle } from "@/components/ThemeProvider";
 
 export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const router = useRouter();
@@ -64,7 +77,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       setTimeout(() => {
         router.push("/dashboard");
         router.refresh();
-      }, 350);
+      }, 300);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
@@ -133,172 +146,241 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   }
 
   return (
-    <div className="relative mx-auto max-w-md py-8">
+    <div className="fog-starfield relative flex min-h-screen flex-col bg-[#07111F] text-[#F7FAFC]">
+      {/* Subtle drifting mist accents */}
       <div
         aria-hidden="true"
-        className="setu-orb-float pointer-events-none -left-16 top-4 absolute h-44 w-44 rounded-full bg-sky-300/30 blur-3xl"
+        className="setu-mist-sweep pointer-events-none fixed bottom-10 left-0 h-56 w-[140%] rounded-full bg-gradient-to-r from-transparent via-[#25AFA5]/[0.07] to-transparent blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="setu-orb-float-slow pointer-events-none -right-12 bottom-6 absolute h-48 w-48 rounded-full bg-indigo-300/25 blur-3xl"
+        className="setu-orb-float-slow pointer-events-none fixed -right-24 top-16 h-72 w-72 rounded-full bg-[#DCEAF4]/[0.05] blur-3xl"
       />
 
-      <div className="setu-fade-up relative overflow-hidden rounded-[2rem] border border-sky-200/70 bg-white/90 p-8 shadow-[0_20px_60px_rgba(15,23,42,0.08)] backdrop-blur-xl">
-        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sky-500 via-indigo-500 to-cyan-400" />
-
-        <div className="flex items-center gap-3.5">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-lg shadow-sky-500/25">
-            {step === "confirm" ? <KeyRound className="h-6 w-6" /> : <CloudFog className="h-6 w-6" />}
-          </span>
-          <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">
-              {step === "confirm"
-                ? "Verify your email"
-                : isSignup
-                  ? "Create your Setu account"
-                  : "Welcome back to Setu"}
-            </h1>
-            <p className="text-xs text-slate-500">
-              {step === "confirm"
-                ? "Enter the 6-digit AWS Cognito code sent to your inbox."
-                : "Secured with AWS Cognito · Opens your live Fog Copilot dashboard."}
-            </p>
+      {/* Minimal matching header */}
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
+        <Link href="/" className="flex items-center gap-2.5">
+          <BrandLogo className="h-9 w-9" />
+          <div className="leading-none">
+            <div className="text-sm font-bold text-white sm:text-base">Setu</div>
+            <div className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-[#DCEAF4]/60">
+              AI Travel Intelligence
+            </div>
           </div>
-        </div>
+        </Link>
 
-        {step === "form" ? (
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            {isSignup && (
-              <label className="block space-y-1.5 text-xs font-semibold text-slate-700">
-                Full name
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-[#DCEAF4] transition hover:bg-white/10"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Back to Home</span>
+          </Link>
+        </div>
+      </header>
+
+      {/* Centered auth card */}
+      <main className="relative z-10 flex flex-1 items-center justify-center px-4 pb-16 pt-4">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full max-w-md overflow-hidden rounded-3xl border border-white/15 bg-[#0E1C2F]/90 p-7 shadow-[0_24px_70px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-8"
+        >
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#25AFA5]/35 bg-[#25AFA5]/15 text-[#25AFA5]">
+              {step === "confirm" ? <KeyRound className="h-5 w-5" /> : <Lock className="h-5 w-5" />}
+            </span>
+            <div>
+              <h1 className="text-xl font-bold tracking-tight text-white">
+                {step === "confirm"
+                  ? "Verify your email"
+                  : isSignup
+                    ? "Create your account"
+                    : "Sign in to your account"}
+              </h1>
+              <p className="mt-0.5 text-xs text-[#DCEAF4]/65">
+                {step === "confirm"
+                  ? "Enter the 6-digit AWS Cognito code sent to your inbox."
+                  : "Access your live Setu command centre."}
+              </p>
+            </div>
+          </div>
+
+          {step === "form" ? (
+            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              {isSignup && (
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-[#DCEAF4]/80">
+                    Full name
+                  </label>
+                  <div className="relative">
+                    <User className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#DCEAF4]/45" />
+                    <input
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Aarav Sharma"
+                      className="w-full rounded-xl border border-white/15 bg-[#07111F]/80 py-2.5 pl-10 pr-3.5 text-sm text-white placeholder:text-[#DCEAF4]/40 focus:border-[#25AFA5] focus:outline-none focus:ring-2 focus:ring-[#25AFA5]/20"
+                      required
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-[#DCEAF4]/80">
+                  Email address
+                </label>
+                <div className="relative">
+                  <Mail className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#DCEAF4]/45" />
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full rounded-xl border border-white/15 bg-[#07111F]/80 py-2.5 pl-10 pr-3.5 text-sm text-white placeholder:text-[#DCEAF4]/40 focus:border-[#25AFA5] focus:outline-none focus:ring-2 focus:ring-[#25AFA5]/20"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-[#DCEAF4]/80">
+                  Password
+                </label>
+                <div className="relative">
+                  <Lock className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#DCEAF4]/45" />
+                  <input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder={
+                      isSignup
+                        ? "Min 8 chars (upper, lower, number, symbol)"
+                        : "Enter your password"
+                    }
+                    minLength={isSignup ? 8 : 6}
+                    className="w-full rounded-xl border border-white/15 bg-[#07111F]/80 py-2.5 pl-10 pr-3.5 text-sm text-white placeholder:text-[#DCEAF4]/40 focus:border-[#25AFA5] focus:outline-none focus:ring-2 focus:ring-[#25AFA5]/20"
+                    required
+                  />
+                </div>
+              </div>
+
+              {error && (
+                <div className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-300">
+                  {error}
+                </div>
+              )}
+
+              {success && (
+                <div className="flex items-center gap-2 rounded-xl border border-[#25AFA5]/35 bg-[#25AFA5]/10 px-3.5 py-2.5 text-xs font-medium text-[#25AFA5]">
+                  <CheckCircle2 className="h-4 w-4 shrink-0" />
+                  <span>{success}</span>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25AFA5] py-3 text-sm font-bold text-[#07111F] shadow-lg shadow-[#25AFA5]/20 transition hover:-translate-y-0.5 hover:bg-[#2dc7bc] disabled:opacity-60"
+              >
+                <span>
+                  {loading
+                    ? "Connecting to AWS Cognito..."
+                    : isSignup
+                      ? "Create account"
+                      : "Sign in to Dashboard"}
+                </span>
+                {!loading && (
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                )}
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleConfirm} className="mt-6 space-y-4">
+              <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs text-[#DCEAF4]">
+                <Mail className="h-4 w-4 shrink-0 text-[#25AFA5]" />
+                <span>
+                  Code sent to <strong className="text-white">{email}</strong>
+                </span>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold text-[#DCEAF4]/80">
+                  Verification code
+                </label>
                 <input
                   type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Aarav Sharma"
-                  className="w-full rounded-xl border border-slate-200 bg-white/90 px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-100"
+                  inputMode="numeric"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value)}
+                  placeholder="123456"
+                  className="w-full rounded-xl border border-white/15 bg-[#07111F]/80 px-3.5 py-2.5 text-center font-mono text-lg tracking-[0.35em] text-white focus:border-[#25AFA5] focus:outline-none focus:ring-2 focus:ring-[#25AFA5]/20"
                   required
                 />
-              </label>
-            )}
-            <label className="block space-y-1.5 text-xs font-semibold text-slate-700">
-              Email address
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-200 bg-white/90 px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-100"
-                required
-              />
-            </label>
-            <label className="block space-y-1.5 text-xs font-semibold text-slate-700">
-              Password
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder={isSignup ? "Min 8 chars (upper, lower, number, symbol)" : "Enter your password"}
-                minLength={isSignup ? 8 : 6}
-                className="w-full rounded-xl border border-slate-200 bg-white/90 px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-100"
-                required
-              />
-            </label>
-
-            {error && (
-              <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
-                {error}
               </div>
-            )}
-            {success && (
-              <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
-                <span>{success}</span>
-              </div>
-            )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-600/20 transition-all hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-60"
-            >
-              <span>{loading ? "Connecting to AWS Cognito..." : isSignup ? "Create account" : "Sign in to dashboard"}</span>
-              {!loading && <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />}
-            </button>
-          </form>
-        ) : (
-          <form onSubmit={handleConfirm} className="mt-6 space-y-4">
-            <div className="flex items-center gap-2 rounded-xl bg-sky-50 px-3.5 py-2.5 text-xs text-sky-900">
-              <Mail className="h-4 w-4 shrink-0 text-sky-600" />
-              <span>Code sent to <strong>{email}</strong></span>
-            </div>
-            <label className="block space-y-1.5 text-xs font-semibold text-slate-700">
-              Verification code
-              <input
-                type="text"
-                inputMode="numeric"
-                value={code}
-                onChange={(e) => setCode(e.target.value)}
-                placeholder="123456"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-center font-mono text-lg tracking-[0.35em] text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-100"
-                required
-              />
-            </label>
+              {error && (
+                <div className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-300">
+                  {error}
+                </div>
+              )}
 
-            {error && (
-              <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
-                {error}
-              </div>
-            )}
-            {success && (
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
-                {success}
-              </div>
-            )}
+              {success && (
+                <div className="rounded-xl border border-[#25AFA5]/35 bg-[#25AFA5]/10 px-3.5 py-2.5 text-xs font-medium text-[#25AFA5]">
+                  {success}
+                </div>
+              )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 disabled:opacity-60"
-            >
-              {loading ? "Verifying..." : "Verify & open dashboard"}
-            </button>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full rounded-xl bg-[#25AFA5] py-3 text-sm font-bold text-[#07111F] transition hover:bg-[#2dc7bc] disabled:opacity-60"
+              >
+                {loading ? "Verifying..." : "Verify & open dashboard"}
+              </button>
 
-            <button
-              type="button"
-              onClick={handleResendCode}
-              disabled={resending}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${resending ? "animate-spin" : ""}`} />
-              {resending ? "Sending..." : "Resend verification code"}
-            </button>
-          </form>
-        )}
-
-        <div className="mt-5 flex items-center gap-2 rounded-2xl border border-emerald-100 bg-emerald-50/70 px-3.5 py-2.5 text-xs text-emerald-900">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
-          <span>Authenticated via <strong>AWS Cognito</strong> (`USER_PASSWORD_AUTH` + HTTP-only signed session cookie).</span>
-        </div>
-
-        <p className="mt-5 text-center text-xs text-slate-600">
-          {isSignup ? (
-            <>
-              Already have an account?{" "}
-              <Link href="/login" className="font-semibold text-sky-700 hover:underline">
-                Sign in
-              </Link>
-            </>
-          ) : (
-            <>
-              New to Setu?{" "}
-              <Link href="/signup" className="font-semibold text-sky-700 hover:underline">
-                Create an account
-              </Link>
-            </>
+              <button
+                type="button"
+                onClick={handleResendCode}
+                disabled={resending}
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] py-2.5 text-xs font-semibold text-[#DCEAF4] hover:bg-white/10"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${resending ? "animate-spin" : ""}`} />
+                {resending ? "Sending..." : "Resend verification code"}
+              </button>
+            </form>
           )}
-        </p>
-      </div>
+
+          <div className="mt-5 flex items-center gap-2 rounded-2xl border border-[#25AFA5]/20 bg-[#25AFA5]/[0.07] px-3.5 py-2.5 text-xs text-[#DCEAF4]/85">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#25AFA5]" />
+            <span>
+              Protected by <strong className="text-white">AWS Cognito</strong> &amp; signed HTTP-only session cookies.
+            </span>
+          </div>
+
+          <p className="mt-5 text-center text-xs text-[#DCEAF4]/70">
+            {isSignup ? (
+              <>
+                Already have an account?{" "}
+                <Link href="/login" className="font-semibold text-[#25AFA5] hover:underline">
+                  Sign in
+                </Link>
+              </>
+            ) : (
+              <>
+                New to Setu?{" "}
+                <Link href="/signup" className="font-semibold text-[#25AFA5] hover:underline">
+                  Create an account
+                </Link>
+              </>
+            )}
+          </p>
+        </motion.div>
+      </main>
     </div>
   );
 }

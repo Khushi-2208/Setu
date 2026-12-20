@@ -255,7 +255,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     },
     navbar: {
       brand: "Setu",
-      subtitle: "Fog Journey Copilot",
+      subtitle: "AI Travel Companion",
       home: "Home",
       alternatives: "Trains & Flights",
       routes: "Fog-Safe Routes",
@@ -393,7 +393,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       readOnlyNote: "Read-only link · No editing or chat access",
     },
     chat: {
-      title: "Fog Journey Copilot Chat",
+      title: "Setu AI Copilot Chat",
       subtitle: "Ask about delays, TDR/DGCA refund windows, or station fog.",
       activeJourneyTag: "Linked to journey",
       noJourneyTag: "General travel Q&A",

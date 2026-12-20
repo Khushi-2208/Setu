@@ -112,7 +112,7 @@ export function LandingClient() {
             <div className="setu-fade-up inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold text-sky-100 backdrop-blur-md">
               <span className="setu-pulse-dot relative h-2 w-2 rounded-full bg-emerald-400" />
               <Sparkles className="h-3.5 w-3.5 text-sky-300" />
-              <span>North India Winter Fog Journey Copilot · Powered by AWS</span>
+              <span>Setu · North India Winter Fog Travel Intelligence</span>
             </div>
 
             <h1 className="setu-fade-up setu-delay-1 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">

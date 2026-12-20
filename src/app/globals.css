@@ -4,12 +4,36 @@
 
 :root {
   color-scheme: light;
+  --navy-deep: #07111f;
+  --navy-card: #0e1c2f;
+  --navy-primary: #10243a;
+  --mist-blue: #dceaf4;
+  --off-white: #f7fafc;
+  --teal-accent: #25afa5;
+  --amber-accent: #f3ad51;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: radial-gradient(circle at 12% 0%, #e0f2fe 0%, #f8fafc 42%, #eef2ff 100%);
+  font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif;
+  background-color: #f4f7fb;
   color: #0f172a;
   min-height: 100vh;
+}
+
+/* Subtle cosmic starfield + mist backdrop for dark sections */
+.fog-starfield {
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, rgba(220, 234, 244, 0.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 28% 64%, rgba(220, 234, 244, 0.35) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 44% 18%, rgba(220, 234, 244, 0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 63% 42%, rgba(37, 175, 165, 0.45) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 78% 15%, rgba(220, 234, 244, 0.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 88% 58%, rgba(243, 173, 81, 0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 52% 82%, rgba(220, 234, 244, 0.3) 50%, transparent 100%);
 }
 
 @keyframes setuOrbFloat {
@@ -17,7 +41,7 @@ body {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(18px, -14px, 0) scale(1.06);
+    transform: translate3d(20px, -16px, 0) scale(1.06);
   }
 }
 
@@ -26,19 +50,66 @@ body {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(-22px, 16px, 0) scale(1.08);
+    transform: translate3d(-24px, 16px, 0) scale(1.08);
   }
 }
 
-@keyframes setuShimmer {
+@keyframes setuMistSweep {
   0% {
-    background-position: 0% 50%;
+    transform: translateX(-18%);
+    opacity: 0.22;
   }
   50% {
-    background-position: 100% 50%;
+    transform: translateX(12%);
+    opacity: 0.5;
   }
   100% {
-    background-position: 0% 50%;
+    transform: translateX(-18%);
+    opacity: 0.22;
+  }
+}
+
+@keyframes setuMistSweepReverse {
+  0% {
+    transform: translateX(12%);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translateX(-16%);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translateX(12%);
+    opacity: 0.18;
+  }
+}
+
+@keyframes setuTrackLight {
+  0% {
+    stroke-dashoffset: 160;
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.25;
+  }
+}
+
+@keyframes setuPulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
   }
 }
 
@@ -53,67 +124,29 @@ body {
   }
 }
 
-@keyframes setuMistSweep {
-  0% {
-    transform: translateX(-25%);
-    opacity: 0.25;
-  }
-  50% {
-    transform: translateX(15%);
-    opacity: 0.55;
-  }
-  100% {
-    transform: translateX(-25%);
-    opacity: 0.25;
-  }
-}
-
-@keyframes setuPulseRing {
-  0% {
-    transform: scale(0.92);
-    opacity: 0.7;
-  }
-  70% {
-    transform: scale(1.45);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.45);
-    opacity: 0;
-  }
-}
-
 .setu-orb-float {
-  animation: setuOrbFloat 9s ease-in-out infinite;
+  animation: setuOrbFloat 11s ease-in-out infinite;
 }
 
 .setu-orb-float-slow {
-  animation: setuOrbFloatSlow 13s ease-in-out infinite;
-}
-
-.setu-aurora {
-  background-size: 220% 220%;
-  animation: setuShimmer 12s ease infinite;
-}
-
-.setu-fade-up {
-  animation: setuFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.setu-delay-1 {
-  animation-delay: 90ms;
-}
-
-.setu-delay-2 {
-  animation-delay: 180ms;
-}
-
-.setu-delay-3 {
-  animation-delay: 270ms;
+  animation: setuOrbFloatSlow 15s ease-in-out infinite;
 }
 
 .setu-mist-sweep {
-  animation: setuMistSweep 18s ease-in-out infinite;
+  animation: setuMistSweep 20s ease-in-out infinite;
+}
+
+.setu-mist-sweep-reverse {
+  animation: setuMistSweepReverse 26s ease-in-out infinite;
+}
+
+.setu-track-light {
+  stroke-dasharray: 42 118;
+  animation: setuTrackLight 4.5s linear infinite;
+}
+
+.setu-fade-up {
+  animation: setuFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .setu-pulse-dot::after {
@@ -125,13 +158,187 @@ body {
   animation: setuPulseRing 2s ease-out infinite;
 }
 
+/* Subtle neutral obsidian-slate dark palette (reduces heavy blue tint globally) */
+html.dark-theme body,
+body {
+  background-color: #0e1116;
+  color: #f1f5f9;
+}
+
+.bg-\[\#07111F\],
+.bg-\[\#07111F\]\/80,
+.bg-\[\#07111F\]\/85,
+.bg-\[\#07111F\]\/90,
+.bg-\[\#07111F\]\/95,
+.bg-\[\#07111F\]\/60 {
+  background-color: rgba(14, 17, 22, 0.94) !important;
+}
+
+.bg-\[\#0E1C2F\],
+.bg-\[\#0E1C2F\]\/90,
+.bg-\[\#0E1C2F\]\/95,
+.bg-\[\#0E1C2F\]\/80,
+.bg-\[\#0E1C2F\]\/75,
+.bg-\[\#0E1C2F\]\/60 {
+  background-color: rgba(23, 28, 36, 0.92) !important;
+}
+
+.bg-\[\#0B1726\],
+.bg-\[\#0B1726\]\/95,
+.bg-\[\#0A1728\]\/80,
+.bg-\[\#0A1728\]\/75,
+.bg-\[\#050C17\] {
+  background-color: rgba(18, 22, 29, 0.96) !important;
+}
+
+.bg-\[\#10243A\],
+.bg-\[\#10243A\]\/70 {
+  background-color: rgba(29, 36, 46, 0.92) !important;
+}
+
+/* Light mode overrides for clean crisp daytime travel experience */
+html.light-theme body {
+  background-color: #f5f6f8 !important;
+  color: #0f172a !important;
+}
+
+html.light-theme .fog-starfield {
+  background-image: none !important;
+  background-color: #f5f6f8 !important;
+  color: #0f172a !important;
+}
+
+html.light-theme .bg-\[\#07111F\],
+html.light-theme .bg-\[\#07111F\]\/80,
+html.light-theme .bg-\[\#07111F\]\/85,
+html.light-theme .bg-\[\#07111F\]\/90,
+html.light-theme .bg-\[\#07111F\]\/95,
+html.light-theme .bg-\[\#07111F\]\/60,
+html.light-theme .bg-\[\#0B1726\],
+html.light-theme .bg-\[\#0B1726\]\/95,
+html.light-theme .bg-\[\#0A1728\]\/80,
+html.light-theme .bg-\[\#0A1728\]\/75,
+html.light-theme .bg-\[\#050C17\] {
+  background-color: #f5f6f8 !important;
+}
+
+html.light-theme .bg-\[\#0E1C2F\],
+html.light-theme .bg-\[\#0E1C2F\]\/90,
+html.light-theme .bg-\[\#0E1C2F\]\/95,
+html.light-theme .bg-\[\#0E1C2F\]\/80,
+html.light-theme .bg-\[\#0E1C2F\]\/75,
+html.light-theme .bg-\[\#0E1C2F\]\/60,
+html.light-theme .bg-\[\#10243A\],
+html.light-theme .bg-\[\#10243A\]\/70 {
+  background-color: #ffffff !important;
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.05);
+}
+
+html.light-theme .text-white,
+html.light-theme .text-\[\#F7FAFC\] {
+  color: #0f172a !important;
+}
+
+html.light-theme .text-\[\#DCEAF4\],
+html.light-theme .text-\[\#DCEAF4\]\/95,
+html.light-theme .text-\[\#DCEAF4\]\/90,
+html.light-theme .text-\[\#DCEAF4\]\/85,
+html.light-theme .text-\[\#DCEAF4\]\/80,
+html.light-theme .text-\[\#DCEAF4\]\/75,
+html.light-theme .text-\[\#DCEAF4\]\/70 {
+  color: #334155 !important;
+}
+
+html.light-theme .text-\[\#DCEAF4\]\/65,
+html.light-theme .text-\[\#DCEAF4\]\/60,
+html.light-theme .text-\[\#DCEAF4\]\/55,
+html.light-theme .text-\[\#DCEAF4\]\/50,
+html.light-theme .text-\[\#DCEAF4\]\/40 {
+  color: #64748b !important;
+}
+
+html.light-theme .border-white\/10,
+html.light-theme .border-white\/15,
+html.light-theme .border-white\/20,
+html.light-theme .border-white\/25,
+html.light-theme .border-\[\#DCEAF4\]\/15,
+html.light-theme .border-\[\#DCEAF4\]\/20 {
+  border-color: #e2e8f0 !important;
+}
+
+html.light-theme .bg-white\/\[0\.04\],
+html.light-theme .bg-white\/\[0\.05\],
+html.light-theme .bg-white\/\[0\.06\] {
+  background-color: #f1f5f9 !important;
+}
+
+html.light-theme .hover\:bg-white\/10:hover,
+html.light-theme .hover\:bg-white\/15:hover,
+html.light-theme .hover\:bg-white\/20:hover {
+  background-color: #e2e8f0 !important;
+}
+
+html.light-theme input,
+html.light-theme select,
+html.light-theme textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Keep hero white text readable over the dark foggy train photo even in light mode */
+html.light-theme #home,
+html.light-theme #home .text-white {
+  color: #ffffff !important;
+}
+
+html.light-theme #home .text-\[\#DCEAF4\],
+html.light-theme #home .text-\[\#DCEAF4\]\/85,
+html.light-theme #home .text-\[\#DCEAF4\]\/75,
+html.light-theme #home .text-\[\#DCEAF4\]\/60 {
+  color: rgba(226, 232, 240, 0.9) !important;
+}
+
+/* Dark Leaflet polish (free keyless OpenStreetMap tiles themed subtly for dark mode) */
+.leaflet-container {
+  background: #171c24;
+  font-family: inherit;
+}
+
+html.dark-theme .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(88%) saturate(75%);
+}
+
+html.light-theme .leaflet-container {
+  background: #e2e8f0;
+}
+
+html.light-theme .leaflet-tile-pane {
+  filter: none;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #0f2136;
+  color: #f1f5f9;
+  border: 1px solid rgba(220, 234, 244, 0.16);
+  border-radius: 12px;
+}
+
+.leaflet-popup-tip {
+  background: #0f2136;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .setu-orb-float,
   .setu-orb-float-slow,
-  .setu-aurora,
-  .setu-fade-up,
   .setu-mist-sweep,
+  .setu-mist-sweep-reverse,
+  .setu-track-light,
+  .setu-fade-up,
   .setu-pulse-dot::after {
     animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }

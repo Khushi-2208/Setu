@@ -256,6 +256,14 @@ export async function loginUser(params: {
     };
 
     if (!res.ok || !data.AuthenticationResult?.IdToken) {
+      if (
+        data.message &&
+        /USER_PASSWORD_AUTH flow not enabled/i.test(data.message)
+      ) {
+        throw new Error(
+          "AWS Cognito configuration needed: open AWS Console -> Cognito -> User Pool -> App Integration -> your App Client -> Edit Authentication flows, and enable ALLOW_USER_PASSWORD_AUTH."
+        );
+      }
       throw new Error(data.message || data.__type || "Invalid email or password.");
     }
 

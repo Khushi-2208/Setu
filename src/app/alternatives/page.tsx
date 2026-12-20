@@ -265,8 +265,8 @@ export default function AlternativesPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {flightResult.flights.map((f) => (
-                    <tr key={`${f.flight_number}-${f.date}-${f.dep}`}>
+                  {flightResult.flights.map((f, idx) => (
+                    <tr key={`${f.flight_number}-${f.date}-${f.dep}-${f.arr}-${f.fare_inr}-${idx}`}>
                       <td className="py-3 pr-4">
                         <div className="font-semibold text-slate-900">{f.airline}</div>
                         <div className="text-xs text-slate-500">{f.flight_number}</div>

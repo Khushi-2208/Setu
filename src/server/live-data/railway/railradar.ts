@@ -76,7 +76,7 @@ export class RailRadarProvider implements StatusProvider {
 
         const authedFetch: typeof fetch = (input, init) => {
             const headers = new Headers(init?.headers);
-            headers.set("X-RailCore-Key", this.apiKey);
+            headers.set("X-API-Key", this.apiKey);
             headers.set("Accept", "application/json");
             return this.fetchFn(input, { ...init, headers });
         };

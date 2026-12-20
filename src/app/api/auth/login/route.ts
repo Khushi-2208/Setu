@@ -25,10 +25,13 @@ export async function POST(req: Request) {
       user: result.user,
       message: result.message,
     });
+    const isHttps =
+      req.headers.get("x-forwarded-proto") === "https" ||
+      req.url.startsWith("https://");
     response.cookies.set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
+      secure: isHttps,
       path: "/",
       maxAge: 7 * 24 * 3600,
     });

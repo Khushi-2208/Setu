@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { CloudFog, ShieldCheck, ShieldAlert, Languages, LogOut, UserCircle2 } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeProvider";
 import { TRANSLATIONS, useLanguage } from "@/components/journey/i18n";
 import type { RulesStatusData } from "@/components/journey/types";
 
@@ -215,6 +216,7 @@ export function Navbar() {
             </span>
 
             {/* Auth controls */}
+            <ThemeToggle />
             {user ? (
               <div className="flex items-center gap-1.5">
                 <span
