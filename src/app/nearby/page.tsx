@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 "use client";
 
 import { useState } from "react";
@@ -164,4 +165,10 @@ export default function NearbyPage() {
       )}
     </div>
   );
+=======
+import { NearbyView } from "@/components/maps/NearbyView";
+
+export default function NearbyPage() {
+  return <NearbyView />;
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
 }

@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+<<<<<<< HEAD
 import { motion } from "framer-motion";
+=======
+import { motion, useReducedMotion } from "framer-motion";
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
 import {
   CheckCircle2,
   Clock,
@@ -34,10 +38,17 @@ interface ChatMessage {
 }
 
 const ACTION_BADGE_CLASS: Record<RecommendationAction, string> = {
+<<<<<<< HEAD
   wait: "bg-ochre text-navy",
   rebook: "bg-navy text-white",
   cancel: "bg-red-700 text-white",
   switch: "bg-teal text-white",
+=======
+  wait: "bg-[#F6EFE2] text-[#7A5B20] border border-[#E3D3B6]",
+  rebook: "bg-[#E7EFF5] text-[#335670] border border-[#C8D8E5]",
+  cancel: "bg-[#F5E8E5] text-[#8C3F35] border border-[#E3C6C1]",
+  switch: "bg-[#E7EFF5] text-[#335670] border border-[#C8D8E5]",
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
 };
 
 function parseStructuredSectionsFromText(text: string): Partial<StructuredChatPayload> {
@@ -209,6 +220,7 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
   const [lang] = useLanguage();
   const t = TRANSLATIONS[lang].chat;
   const tAdvice = TRANSLATIONS[lang].advice;
+  const reduceMotion = useReducedMotion();
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -286,8 +298,9 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
   }
 
   return (
-    <section
+    <motion.section
       aria-labelledby="copilot-chat-heading"
+<<<<<<< HEAD
       className="flex w-full flex-col overflow-hidden rounded-lg border border-slate-300/80 bg-white"
     >
       {/* Helpdesk Header */}
@@ -295,6 +308,19 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
         <div className="flex items-center gap-3">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-white/10 text-white ring-1 ring-white/20">
             <Headset className="h-4 w-4" aria-hidden="true" />
+=======
+      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+      className="relative flex w-full flex-col overflow-hidden rounded-3xl border border-[#D9E1E8] bg-white shadow-sm backdrop-blur-sm"
+    >
+      {/* Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D9E1E8] bg-gradient-to-r from-[#F7FAFC] via-white to-[#EDF3F6] px-5 py-4 sm:px-6">
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#E7EFF4] text-[#2E4D60] ring-1 ring-[#D9E1E8]">
+            <Bot className="h-5 w-5" aria-hidden="true" />
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
           </span>
           <div>
             <h2
@@ -363,6 +389,7 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
         {messages.map((msg) => {
           if (msg.role === "user") {
             return (
+<<<<<<< HEAD
               <motion.div
                 key={msg.id}
                 initial={{ opacity: 0, y: 8 }}
@@ -371,6 +398,10 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
                 className="flex items-start justify-end gap-3"
               >
                 <div className="max-w-2xl rounded-md bg-navy px-4 py-2.5 text-sm leading-relaxed text-white">
+=======
+              <div key={msg.id} className="setu-pop-in flex items-start justify-end gap-3">
+                <div className="max-w-2xl rounded-3xl rounded-tr-md bg-[#3A6B88] px-4 py-2.5 text-sm leading-relaxed text-white shadow-sm">
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
                   {msg.text}
                 </div>
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-slate-200 text-navy">
@@ -555,14 +586,18 @@ export function CopilotChat({ activeJourney, activeAdvice }: CopilotChatProps) {
         <motion.button
           type="submit"
           disabled={sending || !input.trim()}
+<<<<<<< HEAD
           whileHover={{ scale: 1.01 }}
           whileTap={{ scale: 0.985 }}
           className="inline-flex h-11 items-center gap-1.5 rounded-md bg-navy px-5 text-sm font-semibold text-white transition-colors hover:bg-navy-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-50"
+=======
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl bg-[#3A6B88] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2C536B] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           <span className="hidden sm:inline">{t.send}</span>
         </motion.button>
       </form>
-    </section>
+    </motion.section>
   );
 }

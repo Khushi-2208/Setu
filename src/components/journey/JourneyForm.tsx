@@ -1,8 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+<<<<<<< HEAD
 import { motion } from "framer-motion";
 import { Bus, CalendarClock, MapPin, Plane, RotateCcw, Search, TrainFront } from "lucide-react";
+=======
+import { motion, useReducedMotion } from "framer-motion";
+import { Bus, CalendarClock, MapPin, Plane, Sparkles, TrainFront } from "lucide-react";
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
 import type { TransportMode } from "@/types/setu";
 import { TRANSLATIONS, useLanguage } from "./i18n";
 import { createDemoJourney, type JourneyWithShare } from "./types";
@@ -24,6 +29,7 @@ function getDefaultDepartLocal(): string {
 export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
   const [lang] = useLanguage();
   const t = TRANSLATIONS[lang].form;
+  const reduceMotion = useReducedMotion();
 
   const [mode, setMode] = useState<TransportMode>("train");
   const [number, setNumber] = useState("12302");
@@ -129,8 +135,9 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
   }
 
   return (
-    <section
+    <motion.section
       aria-labelledby="journey-form-heading"
+<<<<<<< HEAD
       className="w-full overflow-hidden rounded-lg border-2 border-navy/15 bg-white shadow-sm"
     >
       {/* Top accent strip & header */}
@@ -185,6 +192,60 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
               <span>{t.loadSample}</span>
             </button>
           </div>
+=======
+      initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="w-full rounded-3xl border border-[#D9E1E8] bg-white p-5 shadow-sm backdrop-blur-sm sm:p-6"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="journey-form-heading" className="text-lg font-bold text-slate-900">
+            {t.title}
+          </h2>
+          <p className="mt-0.5 text-sm leading-relaxed text-slate-600">{t.subtitle}</p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Transport Mode Selector */}
+          <div
+            role="radiogroup"
+            aria-label={t.modeLabel}
+            className="inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-slate-100/80 p-1"
+          >
+            {modes.map((m) => {
+              const Icon = m.icon;
+              const selected = mode === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  onClick={() => setMode(m.id)}
+                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 sm:text-sm ${
+                    selected
+                      ? "bg-white text-[#2E4D60] shadow-sm ring-1 ring-[#D9E1E8]"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{m.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleLoadSample}
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#D9E1E8] bg-[#E7EFF4] px-3.5 py-1.5 text-xs font-semibold text-[#2E4D60] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#DDE8EF] active:scale-95"
+          >
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            {t.loadSample}
+          </button>
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
         </div>
       </div>
 
@@ -274,9 +335,13 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
             <motion.button
               type="submit"
               disabled={submitting}
+<<<<<<< HEAD
               whileHover={{ scale: 1.01 }}
               whileTap={{ scale: 0.985 }}
               className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-teal px-4 text-sm font-semibold text-white transition-colors hover:bg-teal-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal disabled:cursor-not-allowed disabled:opacity-60"
+=======
+              className="flex min-h-[44px] w-full items-center justify-center rounded-2xl bg-[#3A6B88] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2C536B] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
             >
               <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="truncate">{submitting ? t.submitting : t.submit}</span>
@@ -299,6 +364,6 @@ export function JourneyForm({ onJourneyCreated }: JourneyFormProps) {
           </div>
         )}
       </form>
-    </section>
+    </motion.section>
   );
 }

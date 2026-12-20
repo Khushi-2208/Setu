@@ -19,6 +19,7 @@ html {
 }
 
 body {
+<<<<<<< HEAD
   background-color: var(--color-paper);
   color: var(--color-text-primary);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -32,4 +33,8 @@ h1, h2, h3, h4 {
   html {
     scroll-behavior: auto;
   }
+=======
+  background-color: #f3f6f8;
+  color: #0f172a;
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
 }

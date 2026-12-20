@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { CloudFog, Menu, ShieldAlert, ShieldCheck, X } from "lucide-react";
@@ -10,6 +11,7 @@ import type { RulesStatusData } from "@/components/journey/types";
 
 export function Navbar() {
   const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
   const [lang, setLang] = useLanguage();
   const t = TRANSLATIONS[lang].navbar;
 
@@ -79,6 +81,7 @@ export function Navbar() {
       : `${t.rulesVerified}: ${rulesStatus.lastVerified}`;
 
   return (
+<<<<<<< HEAD
     <header className="sticky top-0 z-30 border-b border-slate-300/80 bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
         {/* Brand */}
@@ -95,6 +98,32 @@ export function Navbar() {
             </span>
             <span className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-slate-500">
               {t.subtitle}
+=======
+    <motion.header
+      initial={reduceMotion ? false : { y: -14, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+      className="sticky top-0 z-30 border-b border-[#D9E1E8] bg-white/95 backdrop-blur-md"
+    >
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="group flex items-center gap-2.5 font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+          >
+            <motion.span
+              whileHover={reduceMotion ? undefined : { scale: 1.08, rotate: -3 }}
+              whileTap={{ scale: 0.96 }}
+              className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#E7EFF4] text-[#2E4D60] ring-1 ring-[#D9E1E8]"
+            >
+              <CloudFog className="h-5 w-5" aria-hidden="true" />
+            </motion.span>
+            <span className="flex flex-col leading-tight sm:flex-row sm:items-center sm:gap-2">
+              <span className="text-base font-bold tracking-tight text-[#22313F]">{t.brand}</span>
+              <span className="rounded-full bg-[#E7EFF4] px-2.5 py-0.5 text-xs font-medium text-[#2E4D60] ring-1 ring-[#D9E1E8]">
+                {t.subtitle}
+              </span>
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
             </span>
           </span>
         </Link>
@@ -289,7 +318,12 @@ export function Navbar() {
             </div>
           </div>
         </div>
+<<<<<<< HEAD
       )}
     </header>
+=======
+      </div>
+    </motion.header>
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
   );
 }

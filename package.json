@@ -18,9 +18,14 @@
     "@ai-sdk/google": "^1.0.0",
     "@qdrant/js-client-rest": "^1.20.0",
     "@supabase/supabase-js": "^2.47.10",
+    "@types/leaflet": "^1.9.23",
     "ai": "^4.0.0",
     "cheerio": "^1.0.0",
     "framer-motion": "^15.0.3",
+<<<<<<< HEAD
+=======
+    "leaflet": "^1.9.4",
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
     "lucide-react": "^0.468.0",
     "mammoth": "^1.13.1",
     "next": "^15.1.0",

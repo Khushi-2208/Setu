@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 "use client";
 
 import { useState } from "react";
@@ -274,4 +275,10 @@ export default function RoutesPage() {
       </div>
     </div>
   );
+=======
+import { RoutesView } from "@/components/maps/RoutesView";
+
+export default function RoutesPage() {
+  return <RoutesView />;
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
 }

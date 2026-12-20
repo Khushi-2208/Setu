@@ -33,10 +33,17 @@ interface FamilyShareViewProps {
 }
 
 const ACTION_BADGE: Record<RecommendationAction, string> = {
+<<<<<<< HEAD
   wait: "bg-ochre text-navy",
   rebook: "bg-navy text-white",
   cancel: "bg-red-700 text-white",
   switch: "bg-teal text-white",
+=======
+  wait: "bg-[#F6EFE2] text-[#7A5B20] border border-[#E3D3B6]",
+  rebook: "bg-[#E7EFF5] text-[#335670] border border-[#C8D8E5]",
+  cancel: "bg-[#F5E8E5] text-[#8C3F35] border border-[#E3C6C1]",
+  switch: "bg-[#E7EFF5] text-[#335670] border border-[#C8D8E5]",
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
 };
 
 function isExplicitlyInvalidToken(token: string): boolean {
@@ -147,10 +154,18 @@ export function FamilyShareView({ token }: FamilyShareViewProps) {
 
   if (invalidOrExpired || !advice) {
     return (
+<<<<<<< HEAD
       <FadeIn>
         <div className="mx-auto max-w-xl rounded-lg border border-red-300 bg-white p-6 text-center sm:p-8">
           <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-md bg-red-50 text-red-700">
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+=======
+      <>
+        <SoftMotionStyles />
+        <div className="setu-fade-up mx-auto max-w-xl rounded-3xl border border-[#E3C6C1] bg-white p-6 text-center shadow-sm sm:p-8">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600">
+            <AlertTriangle className="h-6 w-6" aria-hidden="true" />
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
           </div>
           <h1 className="mt-4 font-display text-xl font-bold text-navy">{t.expiredTitle}</h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">{t.expiredBody}</p>
@@ -181,12 +196,22 @@ export function FamilyShareView({ token }: FamilyShareViewProps) {
           : "bg-teal";
 
   return (
+<<<<<<< HEAD
     <FadeIn>
       <div className="mx-auto max-w-4xl space-y-5">
         {/* Header Card */}
         <section className="rounded-lg border border-slate-300/80 bg-white p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
+=======
+    <>
+      <SoftMotionStyles />
+      <div className="setu-fade-up mx-auto max-w-4xl space-y-5 bg-[#F3F6F8] p-1 text-[#22313F] sm:p-4">
+        {/* Header Card with Family Live Share Illustration */}
+        <section className="rounded-3xl border border-[#D9E1E8] bg-gradient-to-br from-white via-[#F7FAFC] to-[#EDF3F6] p-5 shadow-sm sm:p-6">
+          <div className="grid items-center gap-5 md:grid-cols-12">
+            <div className="md:col-span-7">
+>>>>>>> 192786157eef2382be2c9d3a86d3863a9a1cafe7
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 rounded border border-teal/30 bg-teal-light px-2.5 py-0.5 text-[11px] font-semibold text-teal-dark">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
