@@ -14,8 +14,7 @@ Setu is an all-in-one Next.js travel companion for railway, flight, and road pas
 ## Table of Contents
 
 1. [Project Title & Introduction](#setu)
-2. [Screenshots & Demo](#2-screenshots--demo)
-3. [Key Features](#3-key-features)
+2. [Key Features](#3-key-features)
 4. [Technology Stack](#4-technology-stack)
 5. [System Architecture](#5-system-architecture)
 6. [Project Structure](#6-project-structure)
@@ -31,17 +30,14 @@ Setu is an all-in-one Next.js travel companion for railway, flight, and road pas
 
 ---
 
-## 2. Screenshots & Demo
+### Landing Page
+![Setu Landing Page](public/images/landingPage.png)
 
-Add your captured screenshots or GIFs under `public/images/` and link them below:
+### Dashboard
+![Setu Dashboard](public/images/Dashboard.png)
 
-| View | Description | Preview |
-| :--- | :--- | :--- |
-| **Landing Page (`/`)** | Misty twilight hero, route planner card, feature overview, 3-step timeline, preview frame, and emergency footer. | `public/images/hero-indian-train-fog.jpg` |
-| **Dashboard (`/dashboard`)** | Collapsible sidebar, live Open-Meteo weather metrics, fog-risk gauge, visibility chart, Leaflet route map, and quick actions. | *Add screenshot* |
-| **Train & Flight Search** | Live RailRadar train intersection (`any station → any station`) and live SerpApi Google Flights fares (`any airport → any airport`). | *Add screenshot* |
-| **Nearby Facilities** | OpenStreetMap Overpass lookup for restrooms, waiting rooms, pharmacies, food, and taxis with incomplete-coverage disclaimer. | *Add screenshot* |
-| **AI Travel Assistant** | Chat grounded in Qdrant-indexed official Railway & DGCA refund PDFs with source citations and verification dates. | *Add screenshot* |
+### Train Search
+![Setu Train Search](public/images/TrainSearch.png)
 
 ---
 
