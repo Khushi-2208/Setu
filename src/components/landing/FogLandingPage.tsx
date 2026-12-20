@@ -43,11 +43,11 @@ const COPY = {
     navAbout: "About",
     signIn: "Sign In",
     openDashboard: "Open Dashboard",
-    heroBadge: "Winter Fog Travel Intelligence for India",
-    heroTitleLine1: "Don't Let Fog Decide",
-    heroTitleLine2: "Your Journey.",
+    heroBadge: "Made for North India's foggy travel season",
+    heroTitleLine1: "Don't let fog decide",
+    heroTitleLine2: "your journey.",
     heroDesc:
-      "Your intelligent travel companion for smarter decisions, safer routes and stress-free journeys.",
+      "Check train delays, visibility along your route, refund rules, and safer alternatives — all in one calm place.",
     planJourney: "Plan My Journey",
     exploreFeatures: "Explore Features",
     searchTitle: "Where are you travelling today?",
@@ -56,10 +56,10 @@ const COPY = {
     toLabel: "To station / city",
     dateLabel: "Journey date",
     searchBtn: "Search Journey",
-    featuresHeading: "Everything you need. One intelligent companion.",
-    howHeading: "How Setu Works",
-    previewHeading: "A command centre built for calm decisions.",
-    trustHeading: "Decisions backed by information, not guesses.",
+    featuresHeading: "Everything you need when delays hit.",
+    howHeading: "How Setu works",
+    previewHeading: "Built for clear decisions at 2 AM on a cold platform.",
+    trustHeading: "Straight answers backed by real sources.",
     ctaHeading: "Your Journey Deserves a Smarter Plan.",
     ctaText: "Stay informed. Explore alternatives. Travel with confidence.",
     ctaBtn: "Start Planning Your Journey",
@@ -262,8 +262,8 @@ export function FogLandingPage({ isAuthenticated = false }: { isAuthenticated?: 
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "border-b border-[#DCEAF4]/15 bg-[#07111F]/90 shadow-[0_10px_35px_rgba(0,0,0,0.4)] backdrop-blur-xl"
-            : "bg-gradient-to-b from-[#07111F]/80 via-[#07111F]/35 to-transparent"
+            ? "border-b border-[#DCEAF4]/15 bg-[#07111F]/90 shadow-sm backdrop-blur-xl"
+            : "landing-nav-top bg-gradient-to-b from-[#07111F]/80 via-[#07111F]/35 to-transparent"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-[72px] sm:px-6 lg:px-8">
@@ -274,7 +274,7 @@ export function FogLandingPage({ isAuthenticated = false }: { isAuthenticated?: 
                 Setu
               </span>
               <span className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#DCEAF4]/65">
-                AI Travel Intelligence
+                Travel Companion
               </span>
             </div>
           </Link>
@@ -448,7 +448,7 @@ export function FogLandingPage({ isAuthenticated = false }: { isAuthenticated?: 
 
         <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           {/* Left headline & CTAs */}
-          <div className="space-y-6 lg:col-span-7">
+          <div className="hero-copy-col space-y-6 lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -467,7 +467,7 @@ export function FogLandingPage({ isAuthenticated = false }: { isAuthenticated?: 
             >
               {t.heroTitleLine1}
               <br />
-              <span className="bg-gradient-to-r from-[#DCEAF4] via-[#25AFA5] to-[#F3AD51] bg-clip-text text-transparent">
+              <span className="text-[#25AFA5]">
                 {t.heroTitleLine2}
               </span>
             </motion.h1>

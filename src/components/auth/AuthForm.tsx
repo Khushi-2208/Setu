@@ -164,7 +164,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           <div className="leading-none">
             <div className="text-sm font-bold text-white sm:text-base">Setu</div>
             <div className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-[#DCEAF4]/60">
-              AI Travel Intelligence
+              Travel Companion
             </div>
           </div>
         </Link>
@@ -204,7 +204,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
               <p className="mt-0.5 text-xs text-[#DCEAF4]/65">
                 {step === "confirm"
                   ? "Enter the 6-digit AWS Cognito code sent to your inbox."
-                  : "Access your live Setu command centre."}
+                  : "Sign in to open your saved journeys and live tools."}
               </p>
             </div>
           </div>
