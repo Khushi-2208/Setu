@@ -234,14 +234,32 @@ html.light-theme header.landing-nav-top nav {
   border-color: rgba(255, 255, 255, 0.16) !important;
 }
 
-html.light-theme header.landing-nav-top button[title="Switch to dark mode"] {
+html.light-theme header.landing-nav-top button:not([class*="bg-[#25AFA5]"]) {
   background-color: rgba(255, 255, 255, 0.14) !important;
   border-color: rgba(255, 255, 255, 0.25) !important;
   color: #f8fafc !important;
 }
 
-html.light-theme header.landing-nav-top button[title="Switch to dark mode"] svg {
+html.light-theme header.landing-nav-top button:not([class*="bg-[#25AFA5]"]) svg {
   color: #f8fafc !important;
+}
+
+/* Fix hero badge pill contrast in light mode */
+html.light-theme .hero-copy-col .bg-\[\#10243A\]\/70 {
+  background-color: rgba(15, 23, 42, 0.65) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: #f8fafc !important;
+}
+
+html.light-theme .hero-copy-col .bg-\[\#10243A\]\/70 span {
+  color: #f8fafc !important;
+}
+
+/* Keep Explore Features outline button cleanly translucent over dark hero */
+html.light-theme .hero-copy-col a.bg-white\/\[0\.06\] {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: #ffffff !important;
 }
 
 /* Keep hero overlay balanced in bright mode */
